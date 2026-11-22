@@ -1,0 +1,48 @@
+# Especificação de Casos de Uso — SmartPlant (MVP)
+
+Este documento detalha os fluxos do MVP do sistema **SmartPlant** que envolvem múltiplas etapas, validações encadeadas de regras de negócio ou exceções relevantes, complementando as histórias de usuário da atividade 3.
+
+---
+
+## UC01 — Vincular participante a espaço verde e gerenciar participação
+
+* **Objetivo:** Permitir que o coordenador autorizado associe participantes cadastrados a um espaço verde definindo o papel no espaço e altere a situação do vínculo preservando o histórico de execuções.
+* **Ator(es) envolvido(s):** Coordenador de espaço verde (ator principal); Participante cadastrado (ator secundário).
+* **Requisitos relacionados:** `RF03`, `RNF02`, `RNF08`, `RNF11`, `RN01`, `RN02`
+* **Pré-condições:**
+  * O coordenador está autenticado e possui permissão ativa sobre o espaço verde.
+  * O participante a ser vinculado já possui cadastro válido no sistema.
+* **Fluxo principal de execução:**
+  1. O coordenador acessa a área de gestão de participantes do espaço verde selecionado.
+  2. O coordenador seleciona um participante cadastrado e define seu papel no espaço (coordenador/responsável, bolsista ou voluntário/colaborador).
+  3. O sistema verifica se o participante está ativo, se o papel escolhido é compatível com seu vínculo institucional e se não há conflito com outro vínculo ativo de bolsista.
+  4. O sistema registra a participação com data de início e situação ativa, exibindo o participante na equipe do espaço verde.
+* **Fluxos alternativos e de exceção:**
+  * **Exceção 1 — Papel incompatível com vínculo institucional:** Caso o coordenador tente atribuir o papel de coordenador a um usuário que não possui vínculo de servidor, o sistema bloqueia a operação e informa a restrição.
+  * **Exceção 2 — Estudante com vínculo ativo de bolsista:** Caso o estudante já possua outro vínculo ativo como bolsista no sistema, o sistema bloqueia o novo vínculo como bolsista e orienta a atribuição de outro papel compatível (como voluntário).
+  * **Alternativo 3 — Inativação ou remoção de participante:** Quando o coordenador inativa ou remove a participação de um usuário no espaço, o sistema altera o status do vínculo para inativo, mantendo intacto todo o histórico de tarefas e regas já executadas por ele.
+  * **Exceção 4 — Usuário sem permissão:** Caso um usuário sem papel de coordenador tente vincular ou alterar participantes, o sistema nega a operação e exibe aviso de acesso não autorizado.
+* **Pós-condições:**
+  * O vínculo do participante fica registrado no espaço verde com data de início, papel e situação atualizados, sem perda do histórico de atividades passadas.
+
+---
+
+## UC02 — Alterar, reagendar ou cancelar atividade/ocorrência com rastreabilidade
+
+* **Objetivo:** Permitir que o coordenador altere, reagende ou cancele atividades pontuais ou ocorrências de rega, preservando registros históricos relevantes, distinguindo ocorrência de rotina e mantendo rastreabilidade de autoria e data.
+* **Ator(es) envolvido(s):** Coordenador de espaço verde.
+* **Requisitos relacionados:** `RF04`, `RNF02`, `RNF08`, `RN01`, `RN03`
+* **Pré-condições:**
+  * O coordenador está autenticado e possui permissão sobre o espaço verde.
+  * A atividade pontual ou ocorrência de rega existe na agenda do espaço verde.
+* **Fluxo principal de execução:**
+  1. O coordenador localiza a atividade pontual ou a ocorrência de rega na agenda do espaço verde.
+  2. O coordenador seleciona a opção para editar dados, reagendar a data/horário ou cancelar o item previsto.
+  3. O sistema valida os novos parâmetros informados (como data/hora válidos e responsável com vínculo ativo no espaço).
+  4. O sistema atualiza o registro, preserva os dados históricos relevantes e grava automaticamente o usuário responsável pela alteração e o momento em que ocorreu.
+* **Fluxos alternativos e de exceção:**
+  * **Alternativo 1 — Alteração ou cancelamento de ocorrência específica de rega:** Quando a ação recai sobre uma ocorrência de rega de uma data específica, o sistema altera ou cancela apenas aquela ocorrência, mantendo a rotina recorrente e as demais datas previstas com seus controles independentes.
+  * **Exceção 2 — Tentativa de exclusão destrutiva de histórico concluído:** Caso a ação tente apagar um registro de atividade ou rega já concluída, o sistema impede a exclusão e preserva o histórico de execução.
+  * **Exceção 3 — Responsável sem vínculo ou dados inválidos:** Caso o novo responsável selecionado não esteja vinculado ao espaço ou os campos obrigatórios estejam inválidos, o sistema rejeita a alteração e exibe mensagem explicativa.
+* **Pós-condições:**
+  * A atividade ou ocorrência apresenta a situação, data ou responsável atualizados, com registro de autoria/data da modificação e preservação do histórico.
