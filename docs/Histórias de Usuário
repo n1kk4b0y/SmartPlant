@@ -1,0 +1,135 @@
+# Especificação de Histórias de Usuário — SmartPlant (MVP)
+
+Este documento reúne as histórias de usuário referentes ao escopo essencial do MVP (Módulos M1 a M4) do sistema **SmartPlant — Gestão dos Espaços Verdes do IFRJ Campus Niterói**, elaboradas a partir dos requisitos levantados na documentação técnica inicial (A1-PIES).
+
+---
+
+## HU01 — Cadastro e acesso ao sistema
+
+* **Requisitos relacionados:** `RF01`, `RNF01`, `RNF03`, `RNF04`, `RNF06`, `RNF07`, `RNF10`, `RNF11`
+* **Descrição:** **Como** usuário ou participante em potencial (servidor, estudante, terceirizado ou administrador), **quero** realizar meu cadastro com dados e credencial protegida e acessar o sistema com minhas credenciais, **para** utilizar as funcionalidades e espaços permitidos ao meu perfil.
+* **Critérios de aceitação:**
+  * **Cenário principal (acesso válido):**
+    * **Dado** que possuo cadastro ativo e habilitado no sistema;
+    * **Quando** informo credenciais válidas e solicito o acesso;
+    * **Então** o sistema deve autenticar minha sessão e direcionar para a área inicial correspondente ao meu perfil e vínculos.
+  * **Cenário alternativo (novo cadastro com dados válidos):**
+    * **Dado** que acesso a tela de cadastro e informo nome, vínculo com o IFRJ, campus, identificador ou contato e credencial protegida;
+    * **Quando** envio o cadastro;
+    * **Então** o sistema deve armazenar a credencial de forma criptografada/protegida e registrar a conta com o estado correspondente ao vínculo informado.
+  * **Cenário inválido (credencial incorreta ou conta pendente/suspensa):**
+    * **Dado** que informo credenciais inválidas ou minha conta está pendente de validação/aprovação ou suspensa;
+    * **Quando** tento acessar o sistema;
+    * **Então** o sistema deve impedir o acesso e exibir mensagem informando a falha sem expor dados sensíveis.
+
+---
+
+## HU02 — Visualizar "Meus Espaços Verdes"
+
+* **Requisitos relacionados:** `RF02`, `RF03`, `RNF01`, `RNF03`, `RNF04`, `RNF06`, `RNF09`, `RN01`
+* **Descrição:** **Como** participante autenticado, **quero** visualizar a tela inicial "Meus Espaços Verdes" com os espaços aos quais possuo vínculo, **para** escolher um espaço e acompanhar suas atividades.
+* **Critérios de aceitação:**
+  * **Cenário principal:**
+    * **Dado** que estou autenticado e possuo vínculo ativo em um ou mais espaços verdes;
+    * **Quando** abro a tela "Meus Espaços Verdes";
+    * **Então** o sistema deve exibir apenas os espaços verdes vinculados ao meu usuário e permitir selecionar um deles.
+  * **Cenário alternativo (sem espaços vinculados):**
+    * **Dado** que estou autenticado, mas não possuo vínculo ativo em nenhum espaço verde;
+    * **Quando** acesso a tela "Meus Espaços Verdes";
+    * **Então** o sistema deve informar que não há espaços verdes vinculados no momento, sem exibir espaços não autorizados.
+
+---
+
+## HU03 — Cadastrar e atualizar espaço verde
+
+* **Requisitos relacionados:** `RF02`, `RNF01`, `RNF02`, `RNF08`, `RN01`
+* **Descrição:** **Como** coordenador de espaço verde, **quero** cadastrar espaços verdes e atualizar seus dados (como nome, categoria, localização, descrição, culturas/plantios e contatos), **para** manter as informações das hortas e jardins organizados e atualizados.
+* **Critérios de aceitação:**
+  * **Cenário principal (cadastro):**
+    * **Dado** que estou autenticado com permissão de coordenador e preencho os campos obrigatórios do espaço verde (como nome, categoria e descrição);
+    * **Quando** salvo o cadastro;
+    * **Então** o sistema deve criar o espaço verde e torná-lo disponível na listagem correspondente.
+  * **Cenário alternativo (atualização preservando histórico):**
+    * **Dado** que o espaço verde já existe e possui atividades ou ocorrências de rega registradas;
+    * **Quando** atualizo dados permitidos do espaço;
+    * **Então** o sistema deve salvar as alterações sem apagar registros ou execuções já realizadas.
+  * **Cenário inválido (sem permissão ou dados obrigatórios ausentes):**
+    * **Dado** que não possuo permissão de coordenador ou omito campos obrigatórios;
+    * **Quando** tento cadastrar ou atualizar o espaço verde;
+    * **Então** o sistema deve bloquear a operação e exibir mensagem clara do motivo.
+
+---
+
+## HU04 — Programar atividade pontual e rotina recorrente de rega
+
+* **Requisitos relacionados:** `RF04`, `RNF01`, `RNF02`, `RNF08`, `RN01`, `RN03`
+* **Descrição:** **Como** coordenador de espaço verde, **quero** criar atividades pontuais e programar rotinas recorrentes de rega atribuindo responsáveis vinculados ao espaço, **para** organizar a agenda de cuidados e acompanhar cada ocorrência prevista.
+* **Critérios de aceitação:**
+  * **Cenário principal (atividade pontual):**
+    * **Dado** que estou na gestão de um espaço verde e escolho participantes vinculados ao espaço;
+    * **Quando** cadastro uma atividade pontual com tipo, título, descrição, data/hora previstos, prioridade e responsável;
+    * **Então** o sistema deve registrar a atividade na agenda do espaço e disponibilizá-la para o responsável atribuído.
+  * **Cenário principal (rotina recorrente de rega):**
+    * **Dado** que configuro uma rotina de rega com dias da semana, horários ou turnos, orientações e responsáveis vinculados ao espaço;
+    * **Quando** salvo a programação;
+    * **Então** o sistema deve gerar ocorrências identificáveis por data e horário, permitindo acompanhar cada ocorrência individualmente.
+  * **Cenário inválido (responsável sem vínculo ou programação inválida):**
+    * **Dado** que seleciono responsável sem vínculo ativo no espaço verde ou informo data/dias/horário inválidos;
+    * **Quando** tento salvar a atividade ou rotina de rega;
+    * **Então** o sistema deve impedir a criação e sinalizar que o responsável deve estar vinculado ao espaço ou que os dados são inválidos.
+
+---
+
+## HU05 — Consultar "Minhas Tarefas"
+
+* **Requisitos relacionados:** `RF05`, `RNF01`, `RNF03`, `RNF04`, `RNF06`, `RNF09`, `RN01`, `RN03`
+* **Descrição:** **Como** participante (bolsista, voluntário ou colaborador), **quero** consultar minhas tarefas e regas na tela "Minhas Tarefas" (podendo filtrar por espaço, data, prioridade e situação), **para** saber o que preciso realizar e acompanhar prazos.
+* **Critérios de aceitação:**
+  * **Cenário principal:**
+    * **Dado** que estou autenticado e possuo tarefas pontuais ou ocorrências de rega atribuídas a mim;
+    * **Quando** abro a tela "Minhas Tarefas";
+    * **Então** o sistema deve listar minhas tarefas e ocorrências de rega com espaço, data/hora, prioridade e situação.
+  * **Cenário alternativo (aplicação de filtros):**
+    * **Dado** que estou na tela "Minhas Tarefas";
+    * **Quando** filtro por espaço, data, prioridade ou situação;
+    * **Então** o sistema deve exibir apenas os itens correspondentes aos filtros escolhidos.
+  * **Cenário alternativo / vazio (sem itens correspondentes):**
+    * **Dado** que não possuo tarefas atribuídas ou nenhum item corresponde ao filtro aplicado;
+    * **Quando** visualizo ou filtro "Minhas Tarefas";
+    * **Então** o sistema deve exibir mensagem indicando que não há tarefas para o critério exibido.
+
+---
+
+## HU06 — Registrar ciência ou aceite de tarefa
+
+* **Requisitos relacionados:** `RF07`, `RNF01`, `RNF02`, `RNF09`, `RN01`
+* **Descrição:** **Como** participante com tarefa ou ocorrência atribuída, **quero** registrar o aceite ou a ciência da atribuição, **para** indicar que tomei conhecimento da atividade antes ou durante a execução.
+* **Critérios de aceitação:**
+  * **Cenário principal:**
+    * **Dado** que possuo uma tarefa ou ocorrência de rega atribuída a mim na situação pendente;
+    * **Quando** confirmo a ciência/aceite da atribuição;
+    * **Então** o sistema deve atualizar a situação para aceita e registrar automaticamente o usuário e o momento da atualização.
+  * **Cenário inválido (tarefa de outro usuário ou já concluída/cancelada):**
+    * **Dado** que a tarefa não está atribuída a mim ou já se encontra concluída ou cancelada;
+    * **Quando** tento registrar o aceite;
+    * **Então** o sistema deve bloquear a operação e informar que o aceite não é permitido nessa situação.
+
+---
+
+## HU07 — Registrar conclusão de tarefa ou ocorrência de rega
+
+* **Requisitos relacionados:** `RF06`, `RNF01`, `RNF02`, `RNF09`, `RN01`, `RN03`
+* **Descrição:** **Como** participante responsável por uma tarefa ou ocorrência de rega, **quero** registrar sua conclusão informando breve descrição, data efetiva e fotografias opcionais, **para** documentar o cuidado realizado com rastreabilidade.
+* **Critérios de aceitação:**
+  * **Cenário principal (conclusão com dados válidos):**
+    * **Dado** que uma tarefa ou ocorrência de rega específica está atribuída a mim e ainda não foi concluída nem cancelada;
+    * **Quando** informo descrição do que foi feito, data efetiva e, opcionalmente, fotografia(s), e confirmo a conclusão;
+    * **Então** o sistema deve marcar apenas aquela tarefa ou ocorrência específica como concluída, salvar descrição, data efetiva e evidências opcionais, registrar automaticamente autor e momento da atualização e preservar o histórico.
+  * **Cenário alternativo (conclusão de uma ocorrência de rega recorrente):**
+    * **Dado** que concluo a ocorrência de rega referente a uma data específica de uma rotina recorrente;
+    * **Quando** o registro de conclusão é salvo;
+    * **Então** o sistema deve alterar apenas a situação daquela ocorrência específica, mantendo a rotina e as demais ocorrências previstas com seus respectivos controles independentes.
+  * **Cenário inválido (campos obrigatórios ausentes ou sem permissão):**
+    * **Dado** que não informo a descrição ou data efetiva obrigatória, ou não sou o responsável autorizado pelo item;
+    * **Quando** tento registrar a conclusão;
+    * **Então** o sistema deve impedir a conclusão e exibir mensagem indicando o erro.
