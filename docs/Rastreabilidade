@@ -1,0 +1,54 @@
+# Matriz de Rastreabilidade e Requisitos Transversais — SmartPlant (MVP)
+
+Este documento estabelece a rastreabilidade entre os requisitos levantados na documentação técnica inicial (**A1-PIES**) e as especificações detalhadas (**Histórias de Usuário** e **Casos de Uso**) elaboradas para o escopo essencial do MVP (Módulos M1 a M4) na **AP3**.
+
+---
+
+## 1. Matriz de Rastreabilidade 
+
+### 1.1 Requisitos Funcionais (RF)
+
+| Código | Descrição Resumida do Requisito | Especificação(ões) Relacionada(s) |
+| :--- | :--- | :--- |
+| **RF01** | Cadastro e autenticação de usuários no sistema | `HU01` |
+| **RF02** | Cadastro e atualização de espaços verdes pelo coordenador | `HU02`, `HU03` |
+| **RF03** | Associação de participantes cadastrados a espaços verdes e definição de papéis | `HU02`, `UC01` |
+| **RF04** | Programação de atividades pontuais e rotinas recorrentes de rega | `HU04`, `UC02` |
+| **RF05** | Consulta de tarefas e ocorrências atribuídas na tela "Minhas Tarefas" | `HU05` |
+| **RF06** | Registro de conclusão de tarefa/ocorrência com descrição, data e evidência opcional | `HU07` |
+| **RF07** | Registro de ciência ou aceite de tarefa atribuída | `HU06` |
+
+### 1.2 Regras de Negócio (RN)
+
+| Código | Descrição Resumida da Regra de Negócio | Especificação(ões) Relacionada(s) |
+| :--- | :--- | :--- |
+| **RN01** | Participante só recebe atribuições e registra execuções em espaços aos quais esteja vinculado | `HU02`, `HU03`, `HU04`, `HU05`, `HU06`, `HU07`, `UC01`, `UC02` |
+| **RN02** | Estudantes bolsistas mantêm apenas um vínculo ativo como bolsista, podendo ser voluntários em outros espaços | `UC01` |
+| **RN03** | Cada ocorrência de rega gerada por rotina recorrente possui controle de execução individual e independente | `HU04`, `HU05`, `HU07`, `UC02` |
+
+### 1.3 Requisitos Não Funcionais (RNF)
+
+| Código | Categoria / Descrição Resumida | Especificação(ões) Relacionada(s) / Natureza |
+| :--- | :--- | :--- |
+| **RNF01** | Interface web responsiva para computadores e dispositivos móveis | `HU01`, `HU02`, `HU03`, `HU04`, `HU05`, `HU06`, `HU07` (Transversal) |
+| **RNF02** | Persistência segura e preservação do histórico de execuções | `HU03`, `HU04`, `HU06`, `HU07`, `UC01`, `UC02` |
+| **RNF03** | Tempo máximo de resposta de até 3 segundos em listagens comuns | `HU01`, `HU02`, `HU05` (Transversal) |
+| **RNF04** | Disponibilidade contínua (24/7), ressalvadas janelas de manutenção | `HU01`, `HU02`, `HU05` (Transversal) |
+| **RNF05** | Código estruturado visando manutenibilidade e evolução (M5 a M7) | Transversal (Arquitetura e Implementação) |
+| **RNF06** | Compatibilidade com navegadores web modernos | `HU01`, `HU02`, `HU05` (Transversal) |
+| **RNF07** | Armazenamento seguro/criptografado de credenciais e senhas | `HU01` |
+| **RNF08** | Restrição de cadastro de espaços, vínculos e agendas ao papel de coordenador | `HU03`, `HU04`, `UC01`, `UC02` |
+| **RNF09** | Usabilidade: acesso a "Minhas Tarefas" em até 2 cliques a partir da tela inicial | `HU02`, `HU05`, `HU06`, `HU07` |
+| **RNF10** | Adoção da stack tecnológica definida pela equipe | `HU01` (Transversal — Arquitetura e Implementação) |
+| **RNF11** | Conformidade com diretrizes institucionais de privacidade e uso de dados do IFRJ | `HU01`, `UC01` (Transversal) |
+
+---
+
+## 2. Verificação dos Requisitos Não Funcionais Transversais
+
+Para os requisitos não funcionais que perpassam todo o sistema e não se limitam a uma única história de usuário, aplicam-se as seguintes condições de verificação:
+
+* **Responsividade e Portabilidade (`RNF01`, `RNF06`):** Validação visual e funcional das telas do MVP em resoluções de desktop e smartphone nos navegadores Chrome, Firefox, Edge e Safari.
+* **Desempenho e Disponibilidade (`RNF03`, `RNF04`):** Medição do tempo de carregamento das listagens de espaços e tarefas sob carga normal de uso e monitoramento da disponibilidade do ambiente hospedado.
+* **Manutenibilidade e Restrições Tecnológicas (`RNF05`, `RNF10`):** Revisão de código no repositório GitHub garantindo organização modular compatível com a arquitetura definida e uso das tecnologias aprovadas na documentação técnica.
+* **Privacidade Institucional (`RNF11`):** Conferência de que apenas dados necessários ao contexto acadêmico são coletados e que o acesso respeita os vínculos e perfis autorizados.
