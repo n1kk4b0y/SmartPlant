@@ -15,7 +15,7 @@ CALL prc_desativar_rotina_rega(1);
 SELECT id, ativa FROM rotinas_rega WHERE id = 1;
 -- 7
 UPDATE espacos_verdes SET coordenador_id = 9999 WHERE id = 1;
--- 8
+--  8
 UPDATE atividades_pontuais SET situacao = 'Aceita' WHERE id = 2;
 -- 9
 INSERT INTO rotinas_rega (espaco_id, dias_semana, horario_turno, orientacoes, ativa) 
