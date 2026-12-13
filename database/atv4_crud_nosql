@@ -1,0 +1,88 @@
+// =====================================================================
+// APD4 (APD6) - SOLUÇÃO NoSQL (MongoDB / MongoDB Atlas)
+// Módulo: Ocorrências de Rega e Observações de Campo (SmartPlant)
+// Banco: smartplant_nosql | Coleção: ocorrencias_rega_campo
+// =====================================================================
+
+// Seleciona o banco de dados
+use("smartplant_nosql");
+
+// 1. CREATE - Inserção de documentos de ocorrências de rega com observações de campo
+db.ocorrencias_rega_campo.insertMany([
+  {
+    ocorrencia_id: 1,
+    rotina_id: 1,
+    espaco_id: 1,
+    espaco_nome: "Horta Solidária",
+    data_prevista: "2026-12-14",
+    turno: "manhã",
+    situacao: "Pendente",
+    responsavel: {
+      usuario_id: 2,
+      nome: "Estudante Bolsista",
+      papel: "bolsista"
+    },
+    observacoes_campo: [
+      {
+        data_hora: "2026-12-14T08:10:00-03:00",
+        autor_id: 2,
+        solo_umidade: "seca",
+        clima: "ensolarado",
+        texto: "Canteiros 1 a 3 com solo seco; rega programada para o turno da manhã."
+      }
+    ]
+  },
+  {
+    ocorrencia_id: 2,
+    rotina_id: 2,
+    espaco_id: 2,
+    espaco_nome: "Jardim Sensorial",
+    data_prevista: "2026-12-13",
+    turno: "tarde",
+    situacao: "Atrasada",
+    responsavel: {
+      usuario_id: 3,
+      nome: "Voluntário Campo",
+      papel: "voluntário"
+    },
+    observacoes_campo: [
+      {
+        data_hora: "2026-12-13T16:30:00-03:00",
+        autor_id: 3,
+        solo_umidade: "moderada",
+        clima: "nublado",
+        texto: "Chuva leve no fim da tarde; verificar necessidade de rega amanhã."
+      }
+    ]
+  },
+  {
+    ocorrencia_id: 99,
+    rotina_id: 1,
+    espaco_id: 1,
+    espaco_nome: "Horta Comunitária",
+    data_prevista: "2026-12-15",
+    turno: "noite",
+    situacao: "Cancelada",
+    responsavel: {
+      usuario_id: 2,
+      nome: "Estudante Bolsista",
+      papel: "bolsista"
+    },
+    observacoes_campo: []
+  }
+]);
+
+// 2. READ - Consulta de ocorrências pendentes e busca por espaço verde
+db.ocorrencias_rega_campo.find({ situacao: "Pendente" });
+db.ocorrencias_rega_campo.find({ espaco_id: 1 });
+
+// 3. UPDATE - Atualização da situação da ocorrência 1 para Concluída
+db.ocorrencias_rega_campo.updateOne(
+  { ocorrencia_id: 1 },
+  {
+    $set: { situacao: "Concluída" }
+  }
+);
+
+// 4. DELETE - Exclusão do registro de teste/cancelado (ocorrencia_id: 99)
+db.ocorrencias_rega_campo.deleteOne({ ocorrencia_id: 99 });
