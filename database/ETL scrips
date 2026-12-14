@@ -1,0 +1,114 @@
+-- =====================================================================
+-- APD7 - SOLUÇÃO ANALÍTICA E APOIO À TOMADA DE DECISÕES (SQL / SUPABASE)
+-- Projeto: SmartPlant (Gestão de Espaços Verdes - IFRJ Campus Niterói)
+-- =====================================================================
+
+-- 1. DIMENSÕES (camada analítica / visão dimensional)
+CREATE OR REPLACE VIEW vw_dim_espaco AS
+SELECT
+    ev.id AS espaco_id,
+    ev.nome AS espaco_nome,
+    ev.categoria,
+    ev.localizacao,
+    ev.area_m2,
+    ev.coordenador_id,
+    u.nome AS coordenador_nome,
+    u.campus
+FROM public.espacos_verdes ev
+LEFT JOIN public.usuarios u
+    ON u.id = ev.coordenador_id;
+
+CREATE OR REPLACE VIEW vw_dim_tempo AS
+SELECT DISTINCT
+    data_ref AS data_id,
+    EXTRACT(YEAR FROM data_ref)::INT AS ano,
+    EXTRACT(MONTH FROM data_ref)::INT AS mes,
+    EXTRACT(DAY FROM data_ref)::INT AS dia,
+    TO_CHAR(data_ref, 'YYYY-MM') AS ano_mes
+FROM (
+    SELECT data_prevista AS data_ref FROM public.ocorrencias_rega
+    UNION
+    SELECT data_hora::DATE AS data_ref FROM public.atividades_pontuais
+) datas_base;
+
+-- 2. TABELA FATO (granularidade: 1 linha por evento operacional de rega ou atividade pontual)
+CREATE OR REPLACE VIEW vw_fato_cuidados_espaco AS
+SELECT
+    CONCAT('REGA-', o.id) AS evento_id,
+    'ocorrencia_rega'::VARCHAR(30) AS tipo_evento,
+    r.espaco_id,
+    o.data_prevista AS data_ref,
+    r.horario_turno AS turno,
+    o.situacao,
+    1::INT AS qtd_eventos,
+    CASE WHEN o.situacao = 'Concluída' THEN 1 ELSE 0 END::INT AS qtd_concluidos,
+    CASE WHEN o.situacao IN ('Pendente', 'Atrasada') THEN 1 ELSE 0 END::INT AS qtd_pendentes_ou_atrasados
+FROM public.ocorrencias_rega o
+JOIN public.rotinas_rega r
+    ON r.id = o.rotina_id
+
+UNION ALL
+
+SELECT
+    CONCAT('ATIV-', a.id) AS evento_id,
+    'atividade_pontual'::VARCHAR(30) AS tipo_evento,
+    a.espaco_id,
+    a.data_hora::DATE AS data_ref,
+    CASE
+        WHEN EXTRACT(HOUR FROM a.data_hora) < 12 THEN 'manhã'
+        WHEN EXTRACT(HOUR FROM a.data_hora) < 18 THEN 'tarde'
+        ELSE 'noite'
+    END::VARCHAR(20) AS turno,
+    a.situacao,
+    1::INT AS qtd_eventos,
+    CASE WHEN a.situacao = 'Concluída' THEN 1 ELSE 0 END::INT AS qtd_concluidos,
+    CASE WHEN a.situacao IN ('Pendente', 'Aceita') THEN 1 ELSE 0 END::INT AS qtd_pendentes_ou_atrasados
+FROM public.atividades_pontuais a;
+
+-- 3. CONSULTAS DE INDICADORES (para rodar e tirar print dos resultados no Supabase)
+
+-- Indicador 1: Situação das ocorrências de rega por espaço verde
+SELECT
+    e.espaco_nome,
+    e.categoria,
+    o.situacao,
+    COUNT(*) AS total_ocorrencias
+FROM public.ocorrencias_rega o
+JOIN public.rotinas_rega r ON r.id = o.rotina_id
+JOIN vw_dim_espaco e ON e.espaco_id = r.espaco_id
+GROUP BY e.espaco_nome, e.categoria, o.situacao
+ORDER BY e.espaco_nome, o.situacao;
+
+-- Indicador 2: Volume de atividades pontuais por espaço verde, tipo e situação
+SELECT
+    e.espaco_nome,
+    a.tipo,
+    a.situacao,
+    COUNT(*) AS total_atividades
+FROM public.atividades_pontuais a
+JOIN vw_dim_espaco e ON e.espaco_id = a.espaco_id
+GROUP BY e.espaco_nome, a.tipo, a.situacao
+ORDER BY e.espaco_nome, a.tipo, a.situacao;
+
+-- Indicador 3: Participação ativa por espaço verde e papel
+SELECT
+    e.espaco_nome,
+    p.papel,
+    COUNT(*) AS participantes_ativos
+FROM public.participacoes_espaco p
+JOIN vw_dim_espaco e ON e.espaco_id = p.espaco_id
+WHERE p.situacao = 'ativa'
+GROUP BY e.espaco_nome, p.papel
+ORDER BY e.espaco_nome, p.papel;
+
+-- Indicador 4: Resumo consolidado da tabela fato por espaço e tipo de evento
+SELECT
+    e.espaco_nome,
+    f.tipo_evento,
+    SUM(f.qtd_eventos) AS total_eventos,
+    SUM(f.qtd_concluidos) AS total_concluidos,
+    SUM(f.qtd_pendentes_ou_atrasados) AS total_pendentes_ou_atrasados
+FROM vw_fato_cuidados_espaco f
+JOIN vw_dim_espaco e ON e.espaco_id = f.espaco_id
+GROUP BY e.espaco_nome, f.tipo_evento
+ORDER BY e.espaco_nome, f.tipo_evento;
