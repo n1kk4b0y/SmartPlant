@@ -101,7 +101,7 @@ Os recursos abaixo serão utilizados para documentar, organizar e acompanhar o d
 - **GitHub Wiki:** [Documentação do projeto](https://github.com/n1kk4b0y/SmartPlant/wiki)
 - **GitHub Projects:** [Quadro Kamban/Projects](https://github.com/users/n1kk4b0y/projects/4)
 - **Documentação técnica Engenharia de Software:** [documentação técnica](docs/Documentacao_Tecnica_Projeto_Gestao_espaco_verde.docx)
-- **Documentação técnica Banco de dados 2:** [documentação técnica](Documentacao_Tecnica_Projeto_Integrador_BDII_Espaço_Verde.docx)
+- **Documentação técnica Banco de dados 2:** [documentação técnica](docs/Documentacao_Tecnica_Projeto_Integrador_BDII_Espaço_Verde.docx)
 
 ## Versionamento e Colaboração
 
