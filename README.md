@@ -1,16 +1,66 @@
 # SmartPlant
 
-**Sistema Web para Gestão de Espaços Verdes do IFRJ — Campus Niterói**
+**Gestão de hortas e jardins do IFRJ Campus Niterói**
 
-O SmartPlant é um sistema Web desenvolvido com a proposta de facilitar a gestão, organização e monitoramento dos espaços verdes do Instituto Federal do Rio de Janeiro (IFRJ), Campus Niterói, incluindo hortas e jardins.
+[Abrir o sistema](https://smartplant-ifrj.vercel.app/) · [Wiki do projeto](https://github.com/n1kk4b0y/SmartPlant/wiki) · [Guia de uso](https://github.com/n1kk4b0y/SmartPlant/wiki/SmartPlant) · [Testes](https://github.com/n1kk4b0y/SmartPlant/wiki/Testes) · [Kanban](https://github.com/users/n1kk4b0y/projects/4)
 
-A plataforma busca centralizar informações, organizar atividades e facilitar a colaboração entre servidores, estudantes, bolsistas e voluntários responsáveis pela manutenção desses espaços.
+O SmartPlant reúne a equipe de cada espaço verde, as atividades e o calendário de regas. Em **Espaços verdes**, selecione **Ver espaço** para consultar membros, culturas, coordenação, tarefas e registros de rega da horta escolhida.
 
-## Objetivo da Solução
+## O que a aplicação oferece
 
-Desenvolver uma solução digital que permita gerenciar os espaços verdes do IFRJ de maneira organizada e colaborativa, centralizando o cadastro de usuários, o gerenciamento de participantes, a distribuição de responsabilidades, o agendamento de atividades e o acompanhamento das tarefas realizadas.
+| Área | Funcionalidades |
+|---|---|
+| Visão geral | Contagens de espaços, membros ativos, atividades pendentes e regas pendentes ou atrasadas. |
+| Pessoas e participações | Cadastro institucional, vínculo com o espaço e identificação de papel, início e situação. |
+| Atividades | Busca, filtro por espaço, cadastro, aceite e conclusão conforme o perfil e a situação. |
+| Regas | Cadastro de rotinas e controle individual de cada ocorrência por data. |
 
-O sistema busca solucionar problemas relacionados à organização descentralizada das atividades, proporcionando maior transparência, controle e continuidade na manutenção das hortas e jardins da instituição.
+A interface usa React, JavaScript e Vite. O Supabase Auth autentica a conta e a função `smartplant_profile` consulta o perfil autorizado. O cadastro em **Pessoas** é independente do login. O PostgreSQL aplica políticas de segurança por linha (RLS). Consulte [perfis e modelo de dados](https://github.com/n1kk4b0y/SmartPlant/wiki/SmartPlant).
+
+A atribuição individual, a lista pessoal de tarefas e as fotografias de campo estão no [planejamento](https://github.com/n1kk4b0y/SmartPlant/issues/18). Comunicação, lembretes, indicadores avançados e reconhecimento por pontos também fazem parte das evoluções previstas na [Wiki](https://github.com/n1kk4b0y/SmartPlant/wiki).
+
+## Como executar
+
+Use Node.js 24 com npm. A partir da raiz do projeto, prepare o ambiente e execute uma demonstração local com dados fictícios.
+
+```sh
+cd smart_plant
+npm ci
+npx playwright install chromium
+npm run test:demo
+```
+
+O Playwright abre a aplicação e pesquisa **couve** entre quatro atividades. O cenário espera uma linha chamada **Plantar couve**. Não é preciso abrir o servidor manualmente.
+
+> **Base principal.** Para abrir o aplicativo com uma conta autorizada, use `npm run dev` em `smart_plant`. Esse modo acessa o banco principal e as operações de gravação podem alterar registros reais. Para testes com escrita, prefira os cenários locais do Playwright. Mantenha senhas, chaves privadas e sessões fora do repositório.
+
+## Testes e resultados
+
+Na [execução de 15/12/2026](tests/RELATORIO.md), **31 de 33 testes de sistema passaram**. Dos 29 locais, 27 passaram. Os quatro com leitura do Supabase real passaram. Os seis testes unitários também passaram, em contagem separada.
+
+| Comando em `smart_plant` | Finalidade |
+|---|---|
+| `npm test` | Executar os 29 testes locais. Na versão avaliada CT17 e CT29 falham. |
+| `npm run test:ui` | Selecionar um teste e acompanhar suas etapas. |
+| `npm run relatorio` | Consultar o relatório HTML da última execução local. |
+| `npm run test:unit` | Verificar as regras dos campos obrigatórios. |
+
+Os pontos em aberto são o [cadastro de espaços pelo coordenador](https://github.com/n1kk4b0y/SmartPlant/issues/21) e a [descrição e a data efetiva da rega](https://github.com/n1kk4b0y/SmartPlant/issues/22). A [conferência da versão na Vercel](https://github.com/n1kk4b0y/SmartPlant/issues/23) acompanha a publicação das validações de área máxima e nome em branco que passaram no reteste local.
+
+[Guia de execução](tests/README.md) · [Plano](tests/PLANO.md) · [Casos e resultados](tests/CASOS.md) · [Matriz](tests/MATRIZ.md) · [Evidências](tests/evidencias/registro.md) · [Checklist](tests/CHECKLIST.md)
+
+## Onde encontrar os artefatos
+
+| Caminho | Conteúdo |
+|---|---|
+| [smart_plant](smart_plant/) | Aplicativo React, configuração do Vite, autenticação e acesso aos dados. |
+| [smart_plant/tests](smart_plant/tests/) e [smart_plant/unit](smart_plant/unit/) | Scripts Playwright e testes unitários com Node.js. |
+| [tests](tests/) | Planejamento, procedimentos, [relatório em PDF](tests/SmartPlant-Relatorio.pdf) e resultados versionados. |
+| [docs](docs/) | [Histórias de usuário](docs/Hist%C3%B3rias%20de%20Usu%C3%A1rio), [casos de uso](docs/Casos%20de%20Uso) e [rastreabilidade](docs/Rastreabilidade). |
+| [modelos](modelos/) e [database](database/) | Diagramas, esquema relacional e atividades de Banco de Dados II. |
+| [Dívidas técnicas](D%C3%ADvidas%20t%C3%A9cnicas) | Situação das cinco dívidas e links para as respectivas tarefas. |
+
+Documentação técnica de [Engenharia de Software](docs/Documentacao_Tecnica_Projeto_Gestao_espaco_verde.docx) e [Banco de Dados II](docs/Documentacao_Tecnica_Projeto_Integrador_BDII_Espa%C3%A7o_Verde.docx).
 
 ## Integrantes da Equipe
 
@@ -23,124 +73,4 @@ Projeto desenvolvido por estudantes do curso de Bacharelado em Engenharia de Com
 | Fábio Costa |
 | Callebe Araujo |
 
-## Principais Tecnologias Previstas
-
-As principais tecnologias e ferramentas previstas para o desenvolvimento do projeto são:
-
-- **HTML5:** estruturação das páginas da aplicação.
-- **CSS3:** estilização e responsividade das interfaces.
-- **JavaScript:** implementação das funcionalidades e interações.
-- **Git:** controle de versão do código-fonte.
-- **GitHub:** hospedagem do repositório e colaboração entre os integrantes.
-- **GitHub Issues:** gerenciamento de tarefas, requisitos e problemas.
-- **GitHub Projects:** planejamento e acompanhamento do desenvolvimento.
-- **GitHub Wiki:** documentação técnica do projeto.
-
-*Observação: as tecnologias específicas de frontend, backend e banco de dados serão definidas conforme as decisões de implementação do projeto.*
-
-## Organização Geral do Repositório
-
-O repositório está organizado para facilitar o armazenamento, a localização, a manutenção e o versionamento dos artefatos produzidos durante o desenvolvimento.
-
-```text
-SmartPlant/
-│
-├── README.md
-│
-├── docs/
-│   ├── requisitos.md
-│   ├── documentacao-tecnica.md
-│   └── referencias/
-│
-├── modelos/
-│   ├── diagramas/
-│   ├── arquitetura/
-│   └── banco-de-dados/
-│
-├── src/
-│   ├── frontend/
-│   └── backend/
-│
-├── database/
-│   └── scripts/
-│
-├── tests/
-│
-└── .gitignore
-```
-
-### Descrição dos diretórios
-
-- **docs/**: documentação técnica, requisitos e materiais de referência.
-- **modelos/**: diagramas, modelos de arquitetura, classes e banco de dados.
-- **src/**: códigos-fonte da aplicação.
-- **database/**: scripts e arquivos relacionados ao banco de dados.
-- **tests/**: códigos e artefatos relacionados aos testes.
-- **.gitignore**: definição dos arquivos e diretórios ignorados pelo Git.
-- **README.md**: apresentação geral e informações do projeto.
-
-*A estrutura poderá ser adaptada conforme a evolução e as necessidades do desenvolvimento.*
-
-## Principais Funcionalidades Previstas
-
-O SmartPlant será dividido em módulos que contemplam as principais necessidades de gerenciamento dos espaços verdes:
-
-1. **Contas, vínculos e permissões:** cadastro, autenticação e gerenciamento dos usuários e seus níveis de acesso.
-2. **Gestão de espaços verdes:** cadastro de hortas e jardins, gerenciamento de informações e associação de participantes.
-3. **Agenda de atividades e regas:** programação de tarefas, definição de responsáveis, datas e horários.
-4. **Execução e evidências:** registro de atividades realizadas, conclusão de tarefas e inclusão opcional de fotografias.
-5. **Comunicação e notificações:** avisos sobre novas atribuições, alterações e atividades próximas do prazo.
-6. **Monitoramento e indicadores:** acompanhamento de tarefas, histórico de atividades e indicadores de execução.
-7. **Engajamento e reconhecimento:** possibilidade de implementação de pontos, selos e conquistas para incentivar a participação.
-
-## Testes de sistema com Playwright
-
-A suíte avalia cinco fluxos do SmartPlant. Os 29 casos locais usam PostgreSQL em memória e serviços de autenticação e REST simulados. Quatro casos adicionais consultam o Supabase real com um perfil de teste. Os seis testes unitários exercitam a validação dos campos obrigatórios.
-
-[Wiki Testes](https://github.com/n1kk4b0y/SmartPlant/wiki/Testes) · [Guia de execução](tests/README.md) · [Relatório](tests/RELATORIO.md) · [Matriz](tests/MATRIZ.md) · [Checklist da atividade](tests/CHECKLIST.md)
-
-Com Node.js 24 e npm, a partir da raiz do repositório, execute os comandos abaixo para demonstrar a busca por uma atividade.
-
-```sh
-cd smart_plant
-npm ci
-npx playwright install chromium
-npm run test:demo
-```
-
-Use `npm test` para os 29 casos locais. Na rodada documentada, CT17 e CT29 revelaram divergências de requisitos. Para ver as evidências após a execução, rode `npm run relatorio`.
-
-## Documentação e Gerenciamento do Projeto
-
-Os recursos abaixo serão utilizados para documentar, organizar e acompanhar o desenvolvimento do SmartPlant:
-
-- **Repositório GitHub:** [SmartPlant](https://github.com/n1kk4b0y/SmartPlant)
-- **GitHub Wiki:** [Documentação do projeto](https://github.com/n1kk4b0y/SmartPlant/wiki)
-- **GitHub Projects:** [Quadro Kamban/Projects](https://github.com/users/n1kk4b0y/projects/4)
-- **Documentação técnica Engenharia de Software:** [documentação técnica](docs/Documentacao_Tecnica_Projeto_Gestao_espaco_verde.docx)
-- **Documentação técnica Banco de dados 2:** [documentação técnica](docs/Documentacao_Tecnica_Projeto_Integrador_BDII_Espaço_Verde.docx)
-
-## Versionamento e Colaboração
-
-O desenvolvimento do projeto utilizará Git e GitHub para garantir o controle de versão e facilitar a colaboração entre os integrantes da equipe.
-
-Serão adotadas as seguintes práticas:
-
-- Registro das alterações por meio de commits.
-- Utilização de mensagens claras e descritivas nos commits.
-- Atualização frequente do repositório remoto.
-- Organização das atividades por meio do GitHub Issues e Projects.
-- Compartilhamento dos artefatos entre os integrantes.
-- Não armazenamento de senhas, credenciais ou informações sensíveis no repositório.
-
-## Status do Projeto
-
-**Em desenvolvimento — MVP (Minimum Viable Product).**
-
-O projeto encontra-se em fase de planejamento e desenvolvimento incremental, priorizando inicialmente o cadastro de usuários, o gerenciamento dos espaços verdes, a atribuição de tarefas e o registro das atividades realizadas.
-
----
-
-**SmartPlant**
-
-*Cultivando organização, colaboração e sustentabilidade por meio da tecnologia.*
+A equipe organiza as entregas por issues, registra as mudanças em commits e acompanha a execução no [GitHub Projects](https://github.com/users/n1kk4b0y/projects/4).

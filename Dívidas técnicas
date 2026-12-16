@@ -6,36 +6,40 @@ Este documento registra a identificação, classificação, situação atual e r
 
 ---
 
-## Inventário e Gestão de Dívidas Técnicas
+## Inventário e situação em 16/12/2026
 
-| ID | Descrição da Dívida Técnica | Tipo / Classificação | Origem | Situação Atual | Tarefa no Kanban |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **DT-01** | **Base de dados populada com registros de teste de BD2 e ES:** Como o projeto foi utilizado de forma integrada nas disciplinas de Engenharia de Software e Banco de Dados II, a base principal no Supabase acumulou dados fictícios e registros de validação (APDs e testes de aplicação) que precisam ser higienizados/limpos para que o software opere de forma limpa, eficiente e sem dados residuais. | Banco de Dados / Ambiente | Intencional | Pendente | `[Colar link do card]` |
-| **DT-02** | **Ausência de suíte de testes automatizados E2E:** O projeto foi estruturado inicialmente sem configuração de testes automatizados (Playwright) no `package.json`, priorizando a entrega funcional do MVP. | Testes | Intencional | Em tratamento | `[Colar link do card]` |
-| **DT-03** | **Concentração da lógica e schema em um único componente (`src.jsx`):** A definição das seis tabelas, regras de permissão por perfil, carregamento de dados, filtros e modais está centralizada em `src.jsx`, aumentando o acoplamento e dificultando manutenções futuras. | Código / Arquitetura | Intencional | Pendente | `[Colar link do card]` |
-| **DT-04** | **Desalinhamento parcial entre histórias/modelo de domínio e tabelas do MVP:** Enquanto algumas especificações previam atribuição individual de responsáveis por tarefa e upload de evidências fotográficas (`RegistroExecucao`), o banco relacional e a interface atual operam com fluxo simplificado de situação (`Pendente` -> `Aceita` -> `Concluída`) nas seis tabelas principais. | Requisitos / Modelagem | Não intencional | Pendente | `[Colar link do card]` |
-| **DT-05** | **Consolidação da documentação técnica (arquitetura, decisões tecnológicas e rastreabilidade):** Seções incrementais da documentação técnica de ES e BD2 acumularam lacunas e referências provisórias ao longo das entregas, exigindo revisão e padronização final. | Documentação | Não intencional | Tratada / Paga | `[Colar link do card]` |
+| ID | Descrição | Tipo | Origem | Situação | Acompanhamento |
+|---|---|---|---|---|---|
+| DT-01 | Registros de teste na base compartilhada por ES e BD II | Banco de dados e ambiente | Intencional | Aberta | [#14](https://github.com/n1kk4b0y/SmartPlant/issues/14) |
+| DT-02 | Falta de testes automatizados de sistema na versão inicial | Testes | Intencional | Automação entregue | [#16](https://github.com/n1kk4b0y/SmartPlant/issues/16) e [registro inicial #15](https://github.com/n1kk4b0y/SmartPlant/issues/15) |
+| DT-03 | Regras de interface e acesso a dados concentradas em `src.jsx` | Código e arquitetura | Intencional | Aberta | [#17](https://github.com/n1kk4b0y/SmartPlant/issues/17) |
+| DT-04 | Atribuição individual, dados de execução e fotos de campo | Requisitos e modelagem | Não intencional | Aberta | [#18](https://github.com/n1kk4b0y/SmartPlant/issues/18) e [#22](https://github.com/n1kk4b0y/SmartPlant/issues/22) |
+| DT-05 | Consolidação da documentação de arquitetura, requisitos e testes | Documentação | Não intencional | Revisão documental realizada | [#20](https://github.com/n1kk4b0y/SmartPlant/issues/20) e [registro inicial #19](https://github.com/n1kk4b0y/SmartPlant/issues/19) |
 
----
+## Impacto, ação e verificação
 
-## Detalhamento e Plano de Ação
+### DT-01 — Higienização da base compartilhada
 
-### DT-01 — Higienização da base de dados compartilhada (ES e BD2)
-* **Impacto:** Risco de interferência entre registros de teste (usuários, espaços, rotinas e ocorrências fictícias) e o uso real ou demonstração limpa da aplicação, além de acúmulo desnecessário de dados.
-* **Ação de tratamento:** Executar script de limpeza controlada (`DELETE` / `TRUNCATE` respeitando a integridade referencial das FKs e políticas RLS) nas tabelas operacionais do Supabase, preservando apenas as estruturas, funções, triggers e contas administrativas necessárias para uso limpo do sistema.
+Dados fictícios podem interferir nos relatórios e nas demonstrações. A equipe deve revisar a origem dos registros, preservar dados válidos e validar a restauração em ambiente isolado antes de qualquer limpeza autorizada. Os testes locais já separam as gravações com um banco descartável. A limpeza da base compartilhada continua pendente.
 
-### DT-02 — Estruturação dos testes automatizados com Playwright
-* **Impacto:** Dependência de testes manuais a cada alteração no front-end (`Auth.jsx` e `src.jsx`).
-* **Ação de tratamento:** Inicializar o Playwright no projeto, especificar casos de teste para os fluxos principais do MVP e versionar os scripts e evidências no repositório.
+### DT-02 — Automação com Playwright
 
-### DT-03 — Modularização do front-end (`src.jsx`)
-* **Impacto:** Dificuldade de leitura, reuso de componentes e manutenção evolutiva.
-* **Ação de tratamento:** Separar futuramente o esquema das entidades, serviços de acesso ao Supabase e componentes visuais (tabelas, modais e cards) em arquivos próprios.
+A ausência de testes dificultava repetir a verificação do MVP após alterações. A equipe organizou [cinco suítes](tests/PLANO.md), versionou os [scripts](smart_plant/tests/) e executou [33 testes de sistema](tests/RELATORIO.md). O trabalho de automação foi concluído. As duas divergências de produto continuam abertas em [CT17](https://github.com/n1kk4b0y/SmartPlant/issues/21) e [CT29](https://github.com/n1kk4b0y/SmartPlant/issues/22).
 
-### DT-04 — Evolução do fluxo de atribuição e evidências fotográficas
-* **Impacto:** Limitação na rastreabilidade individual de responsáveis e anexos de fotos em campo no fluxo relacional principal.
-* **Ação de tratamento:** Documentar como evolução prevista após a estabilização do MVP (complementada inicialmente pela estrutura documental de observações de campo).
+### DT-03 — Modularização do front-end
 
-### DT-05 — Revisão e atualização da documentação técnica
-* **Impacto:** Risco de divergência entre o código implementado e os artefatos documentais do projeto.
-* **Ação de tratamento:** Revisão realizada nas versões mais recentes da documentação técnica de Engenharia de Software e Banco de Dados II, alinhando diagramas, modelo relacional e decisões tecnológicas ao código real.
+O [componente principal](smart_plant/src.jsx) concentra esquema, consultas, permissões de tela, filtros e formulários. A [validação de campos obrigatórios](smart_plant/validacao.mjs) já foi extraída e conta com [seis testes unitários](smart_plant/unit/validacao.test.mjs). Faltam separar serviços, configuração das entidades e componentes visuais e comparar os testes antes e depois da mudança.
+
+### DT-04 — Atribuições e evidências de campo
+
+A situação da atividade e a ocorrência por data permitem acompanhar o trabalho. Ainda faltam a atribuição por pessoa, a consulta individual e o registro completo de execução. A equipe deve definir persistência, autorização e tratamento das fotos opcionais. A descrição e a data efetiva da rega são verificadas pelo [CT29](tests/CASOS.md#ct29). As evidências do Playwright documentam o comportamento do software e têm finalidade distinta das fotografias de campo.
+
+### DT-05 — Revisão da documentação técnica
+
+A [Wiki](https://github.com/n1kk4b0y/SmartPlant/wiki) preserva o planejamento e identifica o escopo demonstrável. O [guia](https://github.com/n1kk4b0y/SmartPlant/wiki/SmartPlant) descreve perfis, tabelas e fluxos. A página [Testes](https://github.com/n1kk4b0y/SmartPlant/wiki/Testes) vincula planejamento, automação, resultados e retestes. As [especificações](docs/) e os [modelos](modelos/) continuam disponíveis para consulta.
+
+## Verificações de produto relacionadas
+
+- [#21](https://github.com/n1kk4b0y/SmartPlant/issues/21) acompanha a decisão de permissão da HU03. A revisão documental não altera as políticas de acesso.
+- [#22](https://github.com/n1kk4b0y/SmartPlant/issues/22) acompanha a validação dos dados obrigatórios da HU07.
+- [#23](https://github.com/n1kk4b0y/SmartPlant/issues/23) acompanha a diferença entre a versão publicada e o reteste local de CT11 e CT14.
