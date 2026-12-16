@@ -1,0 +1,41 @@
+# Dívidas Técnicas — SmartPlant
+
+Este documento registra a identificação, classificação, situação atual e rastreabilidade das **Dívidas Técnicas (DT)** mapeadas ao longo do desenvolvimento do projeto **SmartPlant — Gestão de Espaços Verdes (IFRJ Campus Niterói)**, conforme a **A6 - PIES**.
+
+> **Quadro Kanban:** [Acessar quadro de tarefas no GitHub Projects](https://github.com/users/n1kk4b0y/projects/4)
+
+---
+
+## Inventário e Gestão de Dívidas Técnicas
+
+| ID | Descrição da Dívida Técnica | Tipo / Classificação | Origem | Situação Atual | Tarefa no Kanban |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **DT-01** | **Base de dados populada com registros de teste de BD2 e ES:** Como o projeto foi utilizado de forma integrada nas disciplinas de Engenharia de Software e Banco de Dados II, a base principal no Supabase acumulou dados fictícios e registros de validação (APDs e testes de aplicação) que precisam ser higienizados/limpos para que o software opere de forma limpa, eficiente e sem dados residuais. | Banco de Dados / Ambiente | Intencional | Pendente | `[Colar link do card]` |
+| **DT-02** | **Ausência de suíte de testes automatizados E2E:** O projeto foi estruturado inicialmente sem configuração de testes automatizados (Playwright) no `package.json`, priorizando a entrega funcional do MVP. | Testes | Intencional | Em tratamento | `[Colar link do card]` |
+| **DT-03** | **Concentração da lógica e schema em um único componente (`src.jsx`):** A definição das seis tabelas, regras de permissão por perfil, carregamento de dados, filtros e modais está centralizada em `src.jsx`, aumentando o acoplamento e dificultando manutenções futuras. | Código / Arquitetura | Intencional | Pendente | `[Colar link do card]` |
+| **DT-04** | **Desalinhamento parcial entre histórias/modelo de domínio e tabelas do MVP:** Enquanto algumas especificações previam atribuição individual de responsáveis por tarefa e upload de evidências fotográficas (`RegistroExecucao`), o banco relacional e a interface atual operam com fluxo simplificado de situação (`Pendente` -> `Aceita` -> `Concluída`) nas seis tabelas principais. | Requisitos / Modelagem | Não intencional | Pendente | `[Colar link do card]` |
+| **DT-05** | **Consolidação da documentação técnica (arquitetura, decisões tecnológicas e rastreabilidade):** Seções incrementais da documentação técnica de ES e BD2 acumularam lacunas e referências provisórias ao longo das entregas, exigindo revisão e padronização final. | Documentação | Não intencional | Tratada / Paga | `[Colar link do card]` |
+
+---
+
+## Detalhamento e Plano de Ação
+
+### DT-01 — Higienização da base de dados compartilhada (ES e BD2)
+* **Impacto:** Risco de interferência entre registros de teste (usuários, espaços, rotinas e ocorrências fictícias) e o uso real ou demonstração limpa da aplicação, além de acúmulo desnecessário de dados.
+* **Ação de tratamento:** Executar script de limpeza controlada (`DELETE` / `TRUNCATE` respeitando a integridade referencial das FKs e políticas RLS) nas tabelas operacionais do Supabase, preservando apenas as estruturas, funções, triggers e contas administrativas necessárias para uso limpo do sistema.
+
+### DT-02 — Estruturação dos testes automatizados com Playwright
+* **Impacto:** Dependência de testes manuais a cada alteração no front-end (`Auth.jsx` e `src.jsx`).
+* **Ação de tratamento:** Inicializar o Playwright no projeto, especificar casos de teste para os fluxos principais do MVP e versionar os scripts e evidências no repositório.
+
+### DT-03 — Modularização do front-end (`src.jsx`)
+* **Impacto:** Dificuldade de leitura, reuso de componentes e manutenção evolutiva.
+* **Ação de tratamento:** Separar futuramente o esquema das entidades, serviços de acesso ao Supabase e componentes visuais (tabelas, modais e cards) em arquivos próprios.
+
+### DT-04 — Evolução do fluxo de atribuição e evidências fotográficas
+* **Impacto:** Limitação na rastreabilidade individual de responsáveis e anexos de fotos em campo no fluxo relacional principal.
+* **Ação de tratamento:** Documentar como evolução prevista após a estabilização do MVP (complementada inicialmente pela estrutura documental de observações de campo).
+
+### DT-05 — Revisão e atualização da documentação técnica
+* **Impacto:** Risco de divergência entre o código implementado e os artefatos documentais do projeto.
+* **Ação de tratamento:** Revisão realizada nas versões mais recentes da documentação técnica de Engenharia de Software e Banco de Dados II, alinhando diagramas, modelo relacional e decisões tecnológicas ao código real.
