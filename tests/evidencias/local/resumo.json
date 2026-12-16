@@ -1,5 +1,5 @@
 {
-  "inicio": "2026-12-16T01:27:33.316Z",
+  "inicio": "2026-12-16T02:03:24.219Z",
   "node": "v24.24.0",
   "plataforma": "linux",
   "playwright": "1.66.0",
@@ -10,7 +10,7 @@
       "script": "01-acesso.spec.js",
       "linha": 3,
       "status": "passed",
-      "ms": 5805,
+      "ms": 7112,
       "obtido": "O perfil persistiu até a saída. Após recarregar, o navegador continuou na tela de entrada.",
       "etapas": [
         {
@@ -25,7 +25,7 @@
       "script": "01-acesso.spec.js",
       "linha": 14,
       "status": "passed",
-      "ms": 6819,
+      "ms": 2254,
       "obtido": "Mensagem genérica de credencial incorreta. Nenhuma navegação interna visível.",
       "etapas": [
         {
@@ -40,7 +40,7 @@
       "script": "01-acesso.spec.js",
       "linha": 20,
       "status": "passed",
-      "ms": 6946,
+      "ms": 1442,
       "obtido": "O navegador sinalizou formato inválido e não enviou a solicitação de login.",
       "etapas": []
     },
@@ -50,7 +50,7 @@
       "script": "01-acesso.spec.js",
       "linha": 29,
       "status": "passed",
-      "ms": 4484,
+      "ms": 2388,
       "obtido": "A sessão sem perfil exibiu o aviso de acesso e a opção de saída, sem abrir o painel.",
       "etapas": [
         {
@@ -65,7 +65,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 7633,
+      "ms": 3619,
       "obtido": "Validação do navegador (rangeUnderflow). 0 envios e 2 espaços.",
       "etapas": [
         {
@@ -88,7 +88,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 8349,
+      "ms": 4577,
       "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 0.01.",
       "etapas": [
         {
@@ -115,7 +115,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 8265,
+      "ms": 5512,
       "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 0.02.",
       "etapas": [
         {
@@ -142,7 +142,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 7243,
+      "ms": 8905,
       "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 999999.98.",
       "etapas": [
         {
@@ -169,7 +169,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 9538,
+      "ms": 5971,
       "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 999999.99.",
       "etapas": [
         {
@@ -196,7 +196,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 6748,
+      "ms": 5556,
       "obtido": "Validação do navegador (rangeOverflow). 0 envios e 2 espaços.",
       "etapas": [
         {
@@ -219,7 +219,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 9426,
+      "ms": 5000,
       "obtido": "Validação do navegador (stepMismatch). 0 envios e 2 espaços.",
       "etapas": [
         {
@@ -242,7 +242,7 @@
       "script": "02-espacos.spec.js",
       "linha": 23,
       "status": "passed",
-      "ms": 14199,
+      "ms": 5380,
       "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = NULL.",
       "etapas": [
         {
@@ -269,7 +269,7 @@
       "script": "02-espacos.spec.js",
       "linha": 49,
       "status": "passed",
-      "ms": 8720,
+      "ms": 3295,
       "obtido": "Após salvar, havia 2 espaços. Mensagem da tela “Preencha o campo Nome com um valor válido.”.",
       "etapas": [
         {
@@ -292,7 +292,7 @@
       "script": "02-espacos.spec.js",
       "linha": 58,
       "status": "passed",
-      "ms": 8060,
+      "ms": 4399,
       "obtido": "A nova localização permaneceu após recarregar. As duas atividades vinculadas permaneceram idênticas.",
       "etapas": [
         {
@@ -315,7 +315,7 @@
       "script": "02-espacos.spec.js",
       "linha": 74,
       "status": "passed",
-      "ms": 3260,
+      "ms": 3431,
       "obtido": "O voluntário recebeu aviso de consulta, sem botões de cadastro, edição ou exclusão.",
       "etapas": [
         {
@@ -334,7 +334,7 @@
       "script": "02-espacos.spec.js",
       "linha": 82,
       "status": "failed",
-      "ms": 10803,
+      "ms": 9655,
       "obtido": "Perfil Coordenador com 0 botão de novo registro na tela de espaços.",
       "etapas": [
         {
@@ -353,7 +353,7 @@
       "script": "03-consulta.spec.js",
       "linha": 8,
       "status": "passed",
-      "ms": 4058,
+      "ms": 2994,
       "obtido": "A seleção reduziu quatro atividades a duas. A busca ALTA deixou apenas Plantar couve, com data, prioridade e situação.",
       "etapas": []
     },
@@ -363,7 +363,7 @@
       "script": "03-consulta.spec.js",
       "linha": 17,
       "status": "passed",
-      "ms": 3633,
+      "ms": 3536,
       "obtido": "A mensagem de lista vazia apareceu com zero linhas. Limpar a busca restaurou as quatro atividades.",
       "etapas": []
     },
@@ -373,7 +373,7 @@
       "script": "03-consulta.spec.js",
       "linha": 27,
       "status": "passed",
-      "ms": 4404,
+      "ms": 2651,
       "obtido": "A data retornou apenas Podar lavanda. Ao trocar o termo por Cancelada, restou Reunir equipe.",
       "etapas": []
     },
@@ -383,7 +383,7 @@
       "script": "04-aceite.spec.js",
       "linha": 4,
       "status": "passed",
-      "ms": 11200,
+      "ms": 3967,
       "obtido": "Somente Plantar couve mudou de Pendente para Aceita. A nova situação persistiu e a opção Aceitar desapareceu.",
       "etapas": [
         {
@@ -398,7 +398,7 @@
       "script": "04-aceite.spec.js",
       "linha": 18,
       "status": "passed",
-      "ms": 5151,
+      "ms": 1940,
       "obtido": "A linha Limpar canteiro permaneceu em Concluída, sem ações para mudar a situação e sem solicitações de escrita.",
       "etapas": []
     },
@@ -408,7 +408,7 @@
       "script": "04-aceite.spec.js",
       "linha": 18,
       "status": "passed",
-      "ms": 4813,
+      "ms": 2475,
       "obtido": "A linha Reunir equipe permaneceu em Cancelada, sem ações para mudar a situação e sem solicitações de escrita.",
       "etapas": []
     },
@@ -418,7 +418,7 @@
       "script": "04-aceite.spec.js",
       "linha": 26,
       "status": "passed",
-      "ms": 3865,
+      "ms": 2387,
       "obtido": "O aplicativo avisou sobre conflito e recarregou a situação Cancelada. O aceite não sobrescreveu o cancelamento.",
       "etapas": []
     },
@@ -428,7 +428,7 @@
       "script": "05-regas.spec.js",
       "linha": 6,
       "status": "passed",
-      "ms": 4366,
+      "ms": 4491,
       "obtido": "Apenas a situação de 16/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.",
       "etapas": [
         {
@@ -451,7 +451,7 @@
       "script": "05-regas.spec.js",
       "linha": 6,
       "status": "passed",
-      "ms": 8049,
+      "ms": 5286,
       "obtido": "Apenas a situação de 14/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.",
       "etapas": [
         {
@@ -474,7 +474,7 @@
       "script": "05-regas.spec.js",
       "linha": 26,
       "status": "passed",
-      "ms": 3482,
+      "ms": 2954,
       "obtido": "As quatro regas estavam visíveis ao voluntário, sem comandos de alteração.",
       "etapas": [
         {
@@ -493,7 +493,7 @@
       "script": "05-regas.spec.js",
       "linha": 34,
       "status": "passed",
-      "ms": 2679,
+      "ms": 2016,
       "obtido": "A ocorrência cancelada ficou sem a ação Concluir. A ocorrência pendente de controle exibiu a ação.",
       "etapas": [
         {
@@ -512,7 +512,7 @@
       "script": "05-regas.spec.js",
       "linha": 43,
       "status": "failed",
-      "ms": 3809,
+      "ms": 1579,
       "obtido": "Com um clique e sem informar descrição ou data efetiva, a situação no banco local ficou Concluída.",
       "etapas": [
         {
@@ -524,9 +524,28 @@
           "falhou": false
         }
       ]
+    },
+    {
+      "id": "CT33",
+      "titulo": "CT33 Buscar couve",
+      "script": "ao-vivo.spec.js",
+      "linha": 3,
+      "status": "passed",
+      "ms": 5463,
+      "obtido": "A busca por couve reduziu as quatro atividades a uma linha com Plantar couve.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (voluntario)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Atividades",
+          "falhou": false
+        }
+      ]
     }
   ],
   "navegador": "158.0.8127.0",
-  "fim": "2026-12-16T01:31:14.281Z",
+  "fim": "2026-12-16T02:06:03.611Z",
   "status": "failed"
 }

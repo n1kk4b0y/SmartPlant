@@ -2,24 +2,32 @@
 
 **15 de dezembro de 2026 • Engenharia de Software • IFRJ Campus Niterói**
 
-Foram executados **32 casos distintos em cinco funcionalidades**. Passaram 30 (93,75%) e falharam 2. Não houve casos ignorados. A validação do formulário resolveu duas outras falhas encontradas na execução inicial. O total considera uma vez cada caso na versão final.
+Foram executados **33 casos distintos em cinco funcionalidades**. Passaram 31 (93,94%) e falharam 2. Não houve casos ignorados. A validação do formulário resolveu duas outras falhas encontradas na execução inicial. O total considera uma vez cada caso na versão final.
 
 | Suíte | Função | Aprovados | Reprovados | Pendência |
 |---|---|---:|---:|---|
 | ST01 | Acesso e sessão | 5 | 0 | — |
 | ST02 | Espaços verdes | 11 | 1 | CT17 |
-| ST03 | Consulta de atividades | 4 | 0 | — |
+| ST03 | Consulta de atividades | 5 | 0 | — |
 | ST04 | Aceite de atividades | 5 | 0 | — |
 | ST05 | Conclusão de regas | 5 | 1 | CT29 |
-| **Total** | **5 funcionalidades** | **30** | **2** | |
+| **Total** | **5 funcionalidades** | **31** | **2** | |
 
 [Especificação e resultados por caso](CASOS.md) · [Matriz de rastreabilidade](MATRIZ.md) · [Plano e procedimentos](PLANO.md)
+
+## Versão e escopo
+
+A [versão executada](https://github.com/n1kk4b0y/SmartPlant/commit/9ce84390308959b19f41adfef1f899ca68b8c2fd) inclui o caso de demonstração CT33. A rodada anterior tinha 32 casos. A nova execução cobre 29 casos locais e quatro com o serviço real. Os testes unitários são contabilizados à parte.
 
 ## O que foi verificado
 
 - **Quatro casos de integração real**. O CT01 confirmou o login de voluntário, a consulta das seis tabelas antes e depois de recarregar, a restrição dos comandos de espaço e a saída. CT30, CT31 e CT32 verificaram o filtro vazio e os controles por situação e perfil. Os quatro passaram. As requisições de escrita nas tabelas estavam bloqueadas no teste.
-- **28 casos em ambiente controlado**. O navegador executou a interface React e o SDK. Os serviços de autenticação e REST foram simulados. Um PostgreSQL em memória com o esquema do projeto efetivou as gravações. Foram 26 aprovações e duas reprovações. Uma alteração concorrente simulada cancelou a atividade antes do aceite e o aplicativo preservou o cancelamento.
+- **29 casos em ambiente controlado**. O navegador executou a interface React e o SDK. Os serviços de autenticação e REST foram simulados. Um PostgreSQL em memória com o esquema do projeto efetivou as gravações. Foram 27 aprovações e duas reprovações. Uma alteração concorrente simulada cancelou a atividade antes do aceite e o aplicativo preservou o cancelamento.
 - A consulta de catálogo confirmou RLS habilitada nas seis tabelas. A verificação de botões reflete a interface. Nenhuma conclusão sobre bloqueio de escrita pela API deve ser extraída desse resultado.
+
+## Testes unitários
+
+A função [erroCampoObrigatorio](../smart_plant/validacao.mjs) passou nos seis [casos unitários](../smart_plant/unit/validacao.test.mjs). UT01, UT02 e UT03 verificam vazio, espaços e tabulação com quebra de linha. UT04, UT05 e UT06 cobrem texto válido, campo opcional e valor booleano falso. [Conferir a saída do Node.js](evidencias/unitarios.txt).
 
 ## Divergências abertas
 
@@ -44,7 +52,7 @@ Foram executados **32 casos distintos em cinco funcionalidades**. Passaram 30 (9
 | CT11 | O formulário enviou 1.000.000,00 m². PostgreSQL recusou e a interface exibiu “numeric field overflow”. | Definido limite de 999.999,99 m² conforme NUMERIC(8,2). No reteste o navegador bloqueou o envio e a base permaneceu com dois espaços. |
 | CT14 | O nome com três espaços criou um terceiro registro sem nome legível. | O formulário rejeita campo obrigatório composto somente de espaços e informa o nome do campo. O reteste manteve dois registros. |
 
-A mensagem de erro do modal recebeu a função acessível de alerta. O [patch](validacoes.patch) não altera tabelas, chaves, políticas nem perfis. A primeira tentativa de integração encontrou um problema de rede. O encaminhamento pela rede de Node permitiu a execução real. Durante o ajuste do adaptador local, uma data das 9h foi convertida para 12h. A serialização passou a ser feita pelo PostgreSQL, mantendo a expectativa original de 9h. CT18 passou em uma instalação limpa.
+A mensagem de erro do modal recebeu a função acessível de alerta. A correção já está em [src.jsx](../smart_plant/src.jsx) e [validacao.mjs](../smart_plant/validacao.mjs). Foram preservadas as tabelas, as chaves, as políticas e os perfis. A primeira tentativa de integração encontrou um problema de rede. O encaminhamento pela rede de Node permitiu a execução real. Durante o ajuste do adaptador local, uma data das 9h foi convertida para 12h. A serialização passou a ser feita pelo PostgreSQL, mantendo a expectativa original de 9h. CT18 passou em uma instalação limpa.
 
 ## Evidências auditáveis
 

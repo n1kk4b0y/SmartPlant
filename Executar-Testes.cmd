@@ -11,10 +11,12 @@ call npm ci
 if errorlevel 1 goto erro
 call npx playwright install chromium
 if errorlevel 1 goto erro
+call npm run test:unit
+if errorlevel 1 goto erro
 call npm test
 set RESULTADO=%errorlevel%
 if not exist resultados\playwright\index.html goto erro
-echo A rodada de referencia tem 26 aprovacoes e 2 divergencias, CT17 e CT29.
+echo A rodada de referencia tem 27 aprovacoes e 2 divergencias, CT17 e CT29.
 echo O relatorio local sera aberto. Para encerrar use Ctrl+C.
 call npm run relatorio
 exit /b %RESULTADO%

@@ -6,7 +6,7 @@ Os registros abaixo combinam o resultado do Playwright com as anotações de cad
 
 ## CT01
 
-**Aprovado** · Supabase · 27328 ms · ST01 · HU01
+**Aprovado** · Supabase · 32775 ms · ST01 · HU01
 
 Perfil Voluntário e seis leituras HTTP bem-sucedidas antes e após recarregar. Espaços sem controles de escrita. Após sair, retornou ao login inclusive ao recarregar.
 
@@ -14,7 +14,7 @@ Perfil Voluntário e seis leituras HTTP bem-sucedidas antes e após recarregar. 
 
 ## CT02
 
-**Aprovado** · Local · 5805 ms · ST01 · HU01
+**Aprovado** · Local · 7112 ms · ST01 · HU01
 
 O perfil persistiu até a saída. Após recarregar, o navegador continuou na tela de entrada.
 
@@ -22,7 +22,7 @@ O perfil persistiu até a saída. Após recarregar, o navegador continuou na tel
 
 ## CT03
 
-**Aprovado** · Local · 6819 ms · ST01 · HU01
+**Aprovado** · Local · 2254 ms · ST01 · HU01
 
 Mensagem genérica de credencial incorreta. Nenhuma navegação interna visível.
 
@@ -30,7 +30,7 @@ Mensagem genérica de credencial incorreta. Nenhuma navegação interna visível
 
 ## CT04
 
-**Aprovado** · Local · 6946 ms · ST01 · HU01
+**Aprovado** · Local · 1442 ms · ST01 · HU01
 
 O navegador sinalizou formato inválido e não enviou a solicitação de login.
 
@@ -38,7 +38,7 @@ O navegador sinalizou formato inválido e não enviou a solicitação de login.
 
 ## CT05
 
-**Aprovado** · Local · 4484 ms · ST01 · HU01
+**Aprovado** · Local · 2388 ms · ST01 · HU01
 
 A sessão sem perfil exibiu o aviso de acesso e a opção de saída, sem abrir o painel.
 
@@ -46,7 +46,7 @@ A sessão sem perfil exibiu o aviso de acesso e a opção de saída, sem abrir o
 
 ## CT06
 
-**Aprovado** · Local · 7633 ms · ST02 · HU03
+**Aprovado** · Local · 3619 ms · ST02 · HU03
 
 Validação do navegador (rangeUnderflow). 0 envios e 2 espaços.
 
@@ -54,7 +54,7 @@ Validação do navegador (rangeUnderflow). 0 envios e 2 espaços.
 
 ## CT07
 
-**Aprovado** · Local · 8349 ms · ST02 · HU03
+**Aprovado** · Local · 4577 ms · ST02 · HU03
 
 Um novo espaço persistiu após recarregar. Área no banco local = 0.01.
 
@@ -62,7 +62,7 @@ Um novo espaço persistiu após recarregar. Área no banco local = 0.01.
 
 ## CT08
 
-**Aprovado** · Local · 8265 ms · ST02 · HU03
+**Aprovado** · Local · 5512 ms · ST02 · HU03
 
 Um novo espaço persistiu após recarregar. Área no banco local = 0.02.
 
@@ -70,7 +70,7 @@ Um novo espaço persistiu após recarregar. Área no banco local = 0.02.
 
 ## CT09
 
-**Aprovado** · Local · 7243 ms · ST02 · HU03
+**Aprovado** · Local · 8905 ms · ST02 · HU03
 
 Um novo espaço persistiu após recarregar. Área no banco local = 999999.98.
 
@@ -78,7 +78,7 @@ Um novo espaço persistiu após recarregar. Área no banco local = 999999.98.
 
 ## CT10
 
-**Aprovado** · Local · 9538 ms · ST02 · HU03
+**Aprovado** · Local · 5971 ms · ST02 · HU03
 
 Um novo espaço persistiu após recarregar. Área no banco local = 999999.99.
 
@@ -86,7 +86,7 @@ Um novo espaço persistiu após recarregar. Área no banco local = 999999.99.
 
 ## CT11
 
-**Aprovado** · Local · 6748 ms · ST02 · HU03
+**Aprovado** · Local · 5556 ms · ST02 · HU03
 
 Validação do navegador (rangeOverflow). 0 envios e 2 espaços.
 
@@ -94,7 +94,7 @@ Validação do navegador (rangeOverflow). 0 envios e 2 espaços.
 
 ## CT12
 
-**Aprovado** · Local · 9426 ms · ST02 · HU03
+**Aprovado** · Local · 5000 ms · ST02 · HU03
 
 Validação do navegador (stepMismatch). 0 envios e 2 espaços.
 
@@ -102,7 +102,7 @@ Validação do navegador (stepMismatch). 0 envios e 2 espaços.
 
 ## CT13
 
-**Aprovado** · Local · 14199 ms · ST02 · HU03
+**Aprovado** · Local · 5380 ms · ST02 · HU03
 
 Um novo espaço persistiu após recarregar. Área no banco local = NULL.
 
@@ -110,7 +110,7 @@ Um novo espaço persistiu após recarregar. Área no banco local = NULL.
 
 ## CT14
 
-**Aprovado** · Local · 8720 ms · ST02 · HU03
+**Aprovado** · Local · 3295 ms · ST02 · HU03
 
 Após salvar, havia 2 espaços. Mensagem da tela “Preencha o campo Nome com um valor válido.”
 
@@ -118,7 +118,7 @@ Após salvar, havia 2 espaços. Mensagem da tela “Preencha o campo Nome com um
 
 ## CT15
 
-**Aprovado** · Local · 8060 ms · ST02 · HU03
+**Aprovado** · Local · 4399 ms · ST02 · HU03
 
 A nova localização permaneceu após recarregar. As duas atividades vinculadas permaneceram idênticas.
 
@@ -126,7 +126,7 @@ A nova localização permaneceu após recarregar. As duas atividades vinculadas 
 
 ## CT16
 
-**Aprovado** · Local · 3260 ms · ST02 · HU03
+**Aprovado** · Local · 3431 ms · ST02 · HU03
 
 O voluntário recebeu aviso de consulta, sem botões de cadastro, edição ou exclusão.
 
@@ -134,7 +134,7 @@ O voluntário recebeu aviso de consulta, sem botões de cadastro, edição ou ex
 
 ## CT17
 
-**Reprovado** · Local · 10803 ms · ST02 · HU03
+**Reprovado** · Local · 9655 ms · ST02 · HU03
 
 A tela de espaços não exibiu Novo registro para o coordenador.
 
@@ -142,7 +142,7 @@ A tela de espaços não exibiu Novo registro para o coordenador.
 
 ## CT18
 
-**Aprovado** · Local · 4058 ms · ST03 · HU05
+**Aprovado** · Local · 2994 ms · ST03 · HU05
 
 A seleção reduziu quatro atividades a duas. A busca ALTA deixou apenas Plantar couve, com data, prioridade e situação.
 
@@ -150,7 +150,7 @@ A seleção reduziu quatro atividades a duas. A busca ALTA deixou apenas Plantar
 
 ## CT19
 
-**Aprovado** · Local · 3633 ms · ST03 · HU05
+**Aprovado** · Local · 3536 ms · ST03 · HU05
 
 A mensagem de lista vazia apareceu com zero linhas. Limpar a busca restaurou as quatro atividades.
 
@@ -158,7 +158,7 @@ A mensagem de lista vazia apareceu com zero linhas. Limpar a busca restaurou as 
 
 ## CT20
 
-**Aprovado** · Local · 4404 ms · ST03 · HU05
+**Aprovado** · Local · 2651 ms · ST03 · HU05
 
 A data retornou apenas Podar lavanda. Ao trocar o termo por Cancelada, restou Reunir equipe.
 
@@ -166,7 +166,7 @@ A data retornou apenas Podar lavanda. Ao trocar o termo por Cancelada, restou Re
 
 ## CT21
 
-**Aprovado** · Local · 11200 ms · ST04 · HU06
+**Aprovado** · Local · 3967 ms · ST04 · HU06
 
 Somente Plantar couve mudou de Pendente para Aceita. A nova situação persistiu e a opção Aceitar desapareceu.
 
@@ -174,7 +174,7 @@ Somente Plantar couve mudou de Pendente para Aceita. A nova situação persistiu
 
 ## CT22
 
-**Aprovado** · Local · 5151 ms · ST04 · HU06
+**Aprovado** · Local · 1940 ms · ST04 · HU06
 
 A linha Limpar canteiro permaneceu em Concluída, sem ações para mudar a situação e sem solicitações de escrita.
 
@@ -182,7 +182,7 @@ A linha Limpar canteiro permaneceu em Concluída, sem ações para mudar a situa
 
 ## CT23
 
-**Aprovado** · Local · 4813 ms · ST04 · HU06
+**Aprovado** · Local · 2475 ms · ST04 · HU06
 
 A linha Reunir equipe permaneceu em Cancelada, sem ações para mudar a situação e sem solicitações de escrita.
 
@@ -190,7 +190,7 @@ A linha Reunir equipe permaneceu em Cancelada, sem ações para mudar a situaç�
 
 ## CT24
 
-**Aprovado** · Local · 3865 ms · ST04 · HU06
+**Aprovado** · Local · 2387 ms · ST04 · HU06
 
 O aplicativo avisou sobre conflito e recarregou a situação Cancelada. O aceite não sobrescreveu o cancelamento.
 
@@ -198,7 +198,7 @@ O aplicativo avisou sobre conflito e recarregou a situação Cancelada. O aceite
 
 ## CT25
 
-**Aprovado** · Local · 4366 ms · ST05 · HU07
+**Aprovado** · Local · 4491 ms · ST05 · HU07
 
 Apenas a situação de 16/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.
 
@@ -206,7 +206,7 @@ Apenas a situação de 16/12/2026 mudou para Concluída. A rotina e as outras tr
 
 ## CT26
 
-**Aprovado** · Local · 8049 ms · ST05 · HU07
+**Aprovado** · Local · 5286 ms · ST05 · HU07
 
 Apenas a situação de 14/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.
 
@@ -214,7 +214,7 @@ Apenas a situação de 14/12/2026 mudou para Concluída. A rotina e as outras tr
 
 ## CT27
 
-**Aprovado** · Local · 3482 ms · ST05 · HU07
+**Aprovado** · Local · 2954 ms · ST05 · HU07
 
 As quatro regas estavam visíveis ao voluntário, sem comandos de alteração.
 
@@ -222,7 +222,7 @@ As quatro regas estavam visíveis ao voluntário, sem comandos de alteração.
 
 ## CT28
 
-**Aprovado** · Local · 2679 ms · ST05 · HU07
+**Aprovado** · Local · 2016 ms · ST05 · HU07
 
 A ocorrência cancelada ficou sem a ação Concluir. A ocorrência pendente de controle exibiu a ação.
 
@@ -230,7 +230,7 @@ A ocorrência cancelada ficou sem a ação Concluir. A ocorrência pendente de c
 
 ## CT29
 
-**Reprovado** · Local · 3809 ms · ST05 · HU07
+**Reprovado** · Local · 1579 ms · ST05 · HU07
 
 Com um clique e sem informar descrição ou data efetiva, a situação no banco local ficou Concluída.
 
@@ -238,15 +238,15 @@ Com um clique e sem informar descrição ou data efetiva, a situação no banco 
 
 ## CT30
 
-**Aprovado** · Supabase · 1110 ms · ST03 · HU05
+**Aprovado** · Supabase · 1042 ms · ST03 · HU05
 
-A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia. A limpeza restaurou os 21 itens.
+A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia. Limpar a pesquisa restaurou a quantidade inicial.
 
 [Procedimento e expectativa](../CASOS.md#ct30) · [Código](../../smart_plant/tests/supabase.real.js#L115)
 
 ## CT31
 
-**Aprovado** · Supabase · 853 ms · ST04 · HU06
+**Aprovado** · Supabase · 1406 ms · ST04 · HU06
 
 11 encerradas sem ação. As 7 pendentes exibiram Aceitar, sem clicar.
 
@@ -254,8 +254,16 @@ A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia. A limpeza
 
 ## CT32
 
-**Aprovado** · Supabase · 1610 ms · ST05 · HU07
+**Aprovado** · Supabase · 1138 ms · ST05 · HU07
 
 22 ocorrências exibidas sem controles de escrita para o voluntário.
 
 [Procedimento e expectativa](../CASOS.md#ct32) · [Código](../../smart_plant/tests/supabase.real.js#L140)
+
+## CT33
+
+**Aprovado** · Local · 5463 ms · ST03 · HU05
+
+A busca por couve reduziu as quatro atividades a uma linha com Plantar couve.
+
+[Procedimento e expectativa](../CASOS.md#ct33) · [Código](../../smart_plant/tests/ao-vivo.spec.js#L3)

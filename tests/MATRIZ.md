@@ -25,6 +25,7 @@ Cada ID aponta para sua especificação. O resultado abre o registro de execuç�
 | [CT19](CASOS.md#ct19) | RF05 • HU05 | F2 | ST03 • PT03 | Local | [03-consulta.spec.js](../smart_plant/tests/03-consulta.spec.js#L17) | [Aprovado](evidencias/registro.md#ct19) |
 | [CT20](CASOS.md#ct20) | RF05 • HU05 | F1 | ST03 • PT03 | Local | [03-consulta.spec.js](../smart_plant/tests/03-consulta.spec.js#L27) | [Aprovado](evidencias/registro.md#ct20) |
 | [CT30](CASOS.md#ct30) | RF05 • HU05 | F2 | ST03 • PT03 | Supabase | [supabase.real.js](../smart_plant/tests/supabase.real.js#L115) | [Aprovado](evidencias/registro.md#ct30) |
+| [CT33](CASOS.md#ct33) | RF05 • HU05 | F1 | ST03 • PT03 | Local | [ao-vivo.spec.js](../smart_plant/tests/ao-vivo.spec.js#L3) | [Aprovado](evidencias/registro.md#ct33) |
 | [CT21](CASOS.md#ct21) | RF07 • HU06 | T1 | ST04 • PT04 | Local | [04-aceite.spec.js](../smart_plant/tests/04-aceite.spec.js#L4) | [Aprovado](evidencias/registro.md#ct21) |
 | [CT22](CASOS.md#ct22) | RF07 • HU06 | T2 | ST04 • PT04 | Local | [04-aceite.spec.js](../smart_plant/tests/04-aceite.spec.js#L18) | [Aprovado](evidencias/registro.md#ct22) |
 | [CT23](CASOS.md#ct23) | RF07 • HU06 | T2 | ST04 • PT04 | Local | [04-aceite.spec.js](../smart_plant/tests/04-aceite.spec.js#L18) | [Aprovado](evidencias/registro.md#ct23) |

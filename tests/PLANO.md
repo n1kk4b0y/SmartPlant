@@ -6,11 +6,11 @@ A equipe selecionou cinco fluxos com alto impacto sobre a integridade do cadastr
 
 ## Objeto e ambiente
 
-- SmartPlant 1.0.0, base [b5ced29](https://github.com/n1kk4b0y/SmartPlant/commit/b5ced296ea85e0a15f511fd35e6e2ffddf033de8). A execução final incorpora o [patch de validação](validacoes.patch).
+- SmartPlant 1.0.0, base [b5ced29](https://github.com/n1kk4b0y/SmartPlant/commit/b5ced296ea85e0a15f511fd35e6e2ffddf033de8). A execução final usou a [versão 9ce8439](https://github.com/n1kk4b0y/SmartPlant/commit/9ce84390308959b19f41adfef1f899ca68b8c2fd) com o formulário corrigido e o CT33 de demonstração.
 - Responsável pela atividade e revisão dos resultados — equipe SmartPlant. Execução automatizada em Linux, Node.js 24.24.0, Playwright Test 1.66.0, Chromium 158.0.8127.0, idioma pt-BR, horário de Brasília. O navegador da execução foi indicado por PW_CHROMIUM. Em instalações padrão o Playwright usa seu Chromium compatível.
 - O Playwright compila o React com Vite, inicia o preview em 127.0.0.1:4185 e manipula os elementos visíveis. Os testes exercitam a versão local do app. Uma implantação na Vercel ou no ChatGPT Sites não foi objeto desta rodada.
 - **Integração real** — CT01 e CT30–32 entram com o perfil Voluntário autorizado. A rede só permite autenticação, encerramento da sessão local, a função de consulta de perfil e GET nas seis tabelas. O processo Node encaminha as requisições ao Supabase real, sem respostas simuladas. As evidências públicas contêm observações e contagens. Os recortes de tela ficam no pacote privado. Nenhuma gravação em tabelas de negócio é permitida neste grupo.
-- **Ambiente controlado** — 28 casos exercitam React, SDK Supabase, adaptador local de Auth, perfil e REST e PostgreSQL 19 em memória com PGlite 0.6.3. O adaptador reproduz somente as operações necessárias e usa o DDL do projeto. Não valida RLS, gatilhos em produção nem o serviço de autenticação real. A interface conserva textos como “Base principal” e “Salvo no Supabase” nas imagens fictícias. As escritas dessas telas ficam no banco local.
+- **Ambiente controlado** — 29 casos exercitam React, SDK Supabase, adaptador local de Auth, perfil e REST e PostgreSQL 19 em memória com PGlite 0.6.3. O adaptador reproduz somente as operações necessárias e usa o DDL do projeto. Não valida RLS, gatilhos em produção nem o serviço de autenticação real. A interface conserva textos como “Base principal” e “Salvo no Supabase” nas imagens fictícias. As escritas dessas telas ficam no banco local.
 - O teste é aprovado se todas as verificações passarem. Uma divergência funcional reprova o caso. Uma indisponibilidade externa deve ser investigada separadamente. A saída com código 1 da suíte completa é intencional enquanto houver divergências. Não há testes pulados, repetições automáticas ou falhas marcadas como sucesso.
 
 ## Histórias e critérios verificáveis
@@ -42,6 +42,8 @@ Em todos os casos locais, preparar uma sessão limpa, reiniciar as seis tabelas 
 | PT03 | Abrir Atividades com quatro itens locais ou com a lista real disponível. Aplicar os filtros indicados, validar a quantidade e o conteúdo e, nos cenários vazios, retirar a busca e comparar com o total inicial. |
 | PT04 | Abrir Atividades. Localizar a linha por título ou situação, verificar a ação ou acionar Aceitar em dados locais. Conferir a nova situação após atualizar e as demais linhas. No teste real, somente inspecionar os controles. |
 | PT05 | Abrir Ocorrências de rega com o perfil da matriz. Comparar as ações por data. Nos testes de alteração locais, concluir e validar a rotina e suas ocorrências por consulta SQL ou conferir o bloqueio exigido. No controle remoto, apenas consultar. |
+
+O caso CT33 segue PT03 e pesquisa por “couve” entre quatro atividades. Os seis casos unitários [UT01 a UT06](../smart_plant/unit/validacao.test.mjs) verificam diretamente a função de validação de campos obrigatórios, sem navegador.
 
 A sessão real de CT01 é encerrada no próprio fluxo. CT30–32 compartilham uma segunda sessão em memória com navegação reiniciada antes de cada consulta e logout ao fim. Não se requer limpeza de registros remotos.
 

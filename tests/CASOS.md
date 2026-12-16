@@ -15,7 +15,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Entrar, recarregar, abrir Espaços, sair e recarregar novamente.
 - **Esperado** — Painel e seis leituras em ambas as cargas. Espaços em modo consulta. Após sair, login obrigatório.
 - **Obtido** — Perfil Voluntário e seis leituras HTTP bem-sucedidas antes e após recarregar. Espaços sem controles de escrita. Após sair, retornou ao login inclusive ao recarregar.
-- **Aprovado** · 27328 ms · [Script](../smart_plant/tests/supabase.real.js#L5) · [Evidência](evidencias/registro.md#ct01)
+- **Aprovado** · 32775 ms · [Script](../smart_plant/tests/supabase.real.js#L5) · [Evidência](evidencias/registro.md#ct01)
 
 <a id="ct02"></a>
 
@@ -28,7 +28,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Entrar, atualizar, verificar o perfil, sair e atualizar.
 - **Esperado** — Manter a sessão até sair. Depois, mostrar apenas o login.
 - **Obtido** — O perfil persistiu até a saída. Após recarregar, o navegador continuou na tela de entrada.
-- **Aprovado** · 5805 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L3) · [Evidência](evidencias/registro.md#ct02)
+- **Aprovado** · 7112 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L3) · [Evidência](evidencias/registro.md#ct02)
 
 <a id="ct03"></a>
 
@@ -41,7 +41,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Informar a senha invalida e tentar entrar.
 - **Esperado** — Informar “E-mail ou senha incorretos.” sem abrir o painel.
 - **Obtido** — Mensagem genérica de credencial incorreta. Nenhuma navegação interna visível.
-- **Aprovado** · 6819 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L14) · [Evidência](evidencias/registro.md#ct03)
+- **Aprovado** · 2254 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L14) · [Evidência](evidencias/registro.md#ct03)
 
 <a id="ct04"></a>
 
@@ -54,7 +54,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Preencher ambos os campos e clicar em Entrar.
 - **Esperado** — Navegador indica formato inválido antes de chamar a autenticação.
 - **Obtido** — O navegador sinalizou formato inválido e não enviou a solicitação de login.
-- **Aprovado** · 6946 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L20) · [Evidência](evidencias/registro.md#ct04)
+- **Aprovado** · 1442 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L20) · [Evidência](evidencias/registro.md#ct04)
 
 <a id="ct05"></a>
 
@@ -67,7 +67,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Entrar com sessão válida sem perfil reconhecido.
 - **Esperado** — Avisar sobre o perfil, permitir sair e manter o painel inacessível.
 - **Obtido** — A sessão sem perfil exibiu o aviso de acesso e a opção de saída, sem abrir o painel.
-- **Aprovado** · 4484 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L29) · [Evidência](evidencias/registro.md#ct05)
+- **Aprovado** · 2388 ms · [Script](../smart_plant/tests/01-acesso.spec.js#L29) · [Evidência](evidencias/registro.md#ct05)
 
 ## ST02 · Cadastro e edição de espaços
 
@@ -82,7 +82,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Executar o cadastro padrão com zero.
 - **Esperado** — Bloquear antes do envio. Manter dois espaços.
 - **Obtido** — Validação do navegador (rangeUnderflow). 0 envios e 2 espaços.
-- **Aprovado** · 7633 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct06)
+- **Aprovado** · 3619 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct06)
 
 <a id="ct07"></a>
 
@@ -95,7 +95,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Cadastrar com o mínimo, recarregar e conferir a linha.
 - **Esperado** — Persistir um espaço de 0,01 m² e exibi-lo de novo.
 - **Obtido** — Um novo espaço persistiu após recarregar. Área no banco local = 0.01.
-- **Aprovado** · 8349 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct07)
+- **Aprovado** · 4577 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct07)
 
 <a id="ct08"></a>
 
@@ -108,7 +108,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Cadastrar um centésimo acima do mínimo e recarregar.
 - **Esperado** — Persistir um espaço de 0,02 m² sem arredondamento.
 - **Obtido** — Um novo espaço persistiu após recarregar. Área no banco local = 0.02.
-- **Aprovado** · 8265 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct08)
+- **Aprovado** · 5512 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct08)
 
 <a id="ct09"></a>
 
@@ -121,7 +121,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Cadastrar um centésimo abaixo do máximo e recarregar.
 - **Esperado** — Persistir um espaço de 999.999,98 m².
 - **Obtido** — Um novo espaço persistiu após recarregar. Área no banco local = 999999.98.
-- **Aprovado** · 7243 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct09)
+- **Aprovado** · 8905 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct09)
 
 <a id="ct10"></a>
 
@@ -134,7 +134,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Cadastrar com o maior valor do esquema e recarregar.
 - **Esperado** — Persistir um espaço de 999.999,99 m².
 - **Obtido** — Um novo espaço persistiu após recarregar. Área no banco local = 999999.99.
-- **Aprovado** · 9538 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct10)
+- **Aprovado** · 5971 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct10)
 
 <a id="ct11"></a>
 
@@ -147,7 +147,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Tentar cadastrar um centésimo acima do máximo.
 - **Esperado** — Impedir o envio no formulário, sem nova linha nem erro técnico.
 - **Obtido** — Validação do navegador (rangeOverflow). 0 envios e 2 espaços.
-- **Aprovado** · 6748 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct11)
+- **Aprovado** · 5556 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct11)
 
 <a id="ct12"></a>
 
@@ -160,7 +160,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Tentar cadastrar com três casas decimais.
 - **Esperado** — Rejeitar a fração de centésimo antes da gravação.
 - **Obtido** — Validação do navegador (stepMismatch). 0 envios e 2 espaços.
-- **Aprovado** · 9426 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct12)
+- **Aprovado** · 5000 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct12)
 
 <a id="ct13"></a>
 
@@ -173,7 +173,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Deixar a área opcional vazia, salvar e recarregar.
 - **Esperado** — Registrar NULL e mostrar um travessão na tabela.
 - **Obtido** — Um novo espaço persistiu após recarregar. Área no banco local = NULL.
-- **Aprovado** · 14199 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct13)
+- **Aprovado** · 5380 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L23) · [Evidência](evidencias/registro.md#ct13)
 
 <a id="ct14"></a>
 
@@ -186,7 +186,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Substituir o nome padrão por espaços e salvar.
 - **Esperado** — Apontar o campo Nome e não criar nenhum espaço.
 - **Obtido** — Após salvar, havia 2 espaços. Mensagem da tela “Preencha o campo Nome com um valor válido.”
-- **Aprovado** · 8720 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L49) · [Evidência](evidencias/registro.md#ct14)
+- **Aprovado** · 3295 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L49) · [Evidência](evidencias/registro.md#ct14)
 
 <a id="ct15"></a>
 
@@ -199,7 +199,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Editar a localização para Pátio reformado, recarregar e comparar as atividades.
 - **Esperado** — Persistir a localização sem alterar as duas atividades.
 - **Obtido** — A nova localização permaneceu após recarregar. As duas atividades vinculadas permaneceram idênticas.
-- **Aprovado** · 8060 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L58) · [Evidência](evidencias/registro.md#ct15)
+- **Aprovado** · 4399 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L58) · [Evidência](evidencias/registro.md#ct15)
 
 <a id="ct16"></a>
 
@@ -212,7 +212,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Abrir Espaços verdes e examinar as ações disponíveis.
 - **Esperado** — Mostrar o aviso de consulta e ocultar criação, edição e exclusão.
 - **Obtido** — O voluntário recebeu aviso de consulta, sem botões de cadastro, edição ou exclusão.
-- **Aprovado** · 3260 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L74) · [Evidência](evidencias/registro.md#ct16)
+- **Aprovado** · 3431 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L74) · [Evidência](evidencias/registro.md#ct16)
 
 <a id="ct17"></a>
 
@@ -225,7 +225,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Abrir Espaços verdes e tentar iniciar um cadastro.
 - **Esperado** — Exibir Novo registro e permitir abrir Cadastrar espaço verde.
 - **Obtido** — A tela de espaços não exibiu Novo registro para o coordenador.
-- **Reprovado** · 10803 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L82) · [Evidência](evidencias/registro.md#ct17)
+- **Reprovado** · 9655 ms · [Script](../smart_plant/tests/02-espacos.spec.js#L82) · [Evidência](evidencias/registro.md#ct17)
 
 ## ST03 · Consulta de atividades
 
@@ -240,7 +240,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Selecionar Horta Solar e buscar ALTA.
 - **Esperado** — Restar somente Plantar couve, em 16/12/2026 às 09h, alta e pendente.
 - **Obtido** — A seleção reduziu quatro atividades a duas. A busca ALTA deixou apenas Plantar couve, com data, prioridade e situação.
-- **Aprovado** · 4058 ms · [Script](../smart_plant/tests/03-consulta.spec.js#L8) · [Evidência](evidencias/registro.md#ct18)
+- **Aprovado** · 2994 ms · [Script](../smart_plant/tests/03-consulta.spec.js#L8) · [Evidência](evidencias/registro.md#ct18)
 
 <a id="ct19"></a>
 
@@ -253,7 +253,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Buscar pelo termo e, em seguida, limpar a busca.
 - **Esperado** — Exibir mensagem de lista vazia e repor quatro atividades ao limpar.
 - **Obtido** — A mensagem de lista vazia apareceu com zero linhas. Limpar a busca restaurou as quatro atividades.
-- **Aprovado** · 3633 ms · [Script](../smart_plant/tests/03-consulta.spec.js#L17) · [Evidência](evidencias/registro.md#ct19)
+- **Aprovado** · 3536 ms · [Script](../smart_plant/tests/03-consulta.spec.js#L17) · [Evidência](evidencias/registro.md#ct19)
 
 <a id="ct20"></a>
 
@@ -266,7 +266,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Buscar a data e substituir o termo pela situação.
 - **Esperado** — Mostrar apenas Podar lavanda e depois apenas Reunir equipe.
 - **Obtido** — A data retornou apenas Podar lavanda. Ao trocar o termo por Cancelada, restou Reunir equipe.
-- **Aprovado** · 4404 ms · [Script](../smart_plant/tests/03-consulta.spec.js#L27) · [Evidência](evidencias/registro.md#ct20)
+- **Aprovado** · 2651 ms · [Script](../smart_plant/tests/03-consulta.spec.js#L27) · [Evidência](evidencias/registro.md#ct20)
 
 <a id="ct30"></a>
 
@@ -278,8 +278,21 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Pré-condição e dados** — Voluntário real • lista não vazia.
 - **Ação** — Buscar zz-sem-resultado-e2e-42791 e limpar a busca.
 - **Esperado** — Exibir zero resultados com aviso e restaurar o total inicial.
-- **Obtido** — A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia. A limpeza restaurou os 21 itens.
-- **Aprovado** · 1110 ms · [Script](../smart_plant/tests/supabase.real.js#L115) · [Evidência](evidencias/registro.md#ct30)
+- **Obtido** — A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia. Limpar a pesquisa restaurou a quantidade inicial.
+- **Aprovado** · 1042 ms · [Script](../smart_plant/tests/supabase.real.js#L115) · [Evidência](evidencias/registro.md#ct30)
+
+<a id="ct33"></a>
+
+### CT33 · Buscar couve
+
+**HU05 · RF05 · F1 · ST03 / PT03**  
+
+- **Técnica e ambiente** — CE válida · Local.
+- **Pré-condição e dados** — Voluntário local • quatro atividades.
+- **Ação** — Entrar, abrir Atividades, conferir as quatro linhas e digitar couve na busca.
+- **Esperado** — Restar exatamente uma linha com o título Plantar couve.
+- **Obtido** — A busca por couve reduziu as quatro atividades a uma linha com Plantar couve.
+- **Aprovado** · 5463 ms · [Script](../smart_plant/tests/ao-vivo.spec.js#L3) · [Evidência](evidencias/registro.md#ct33)
 
 ## ST04 · Aceite de atividades
 
@@ -294,7 +307,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Aceitar, recarregar e comparar as quatro situações.
 - **Esperado** — Apenas a tarefa escolhida passa a Aceita e perde o comando Aceitar.
 - **Obtido** — Somente Plantar couve mudou de Pendente para Aceita. A nova situação persistiu e a opção Aceitar desapareceu.
-- **Aprovado** · 11200 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L4) · [Evidência](evidencias/registro.md#ct21)
+- **Aprovado** · 3967 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L4) · [Evidência](evidencias/registro.md#ct21)
 
 <a id="ct22"></a>
 
@@ -307,7 +320,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Inspecionar a linha concluída e os comandos de mudança.
 - **Esperado** — Não oferecer novo aceite ou conclusão e não enviar alteração.
 - **Obtido** — A linha Limpar canteiro permaneceu em Concluída, sem ações para mudar a situação e sem solicitações de escrita.
-- **Aprovado** · 5151 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L18) · [Evidência](evidencias/registro.md#ct22)
+- **Aprovado** · 1940 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L18) · [Evidência](evidencias/registro.md#ct22)
 
 <a id="ct23"></a>
 
@@ -320,7 +333,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Inspecionar a linha cancelada e os comandos de mudança.
 - **Esperado** — Não oferecer aceite ou conclusão e não enviar alteração.
 - **Obtido** — A linha Reunir equipe permaneceu em Cancelada, sem ações para mudar a situação e sem solicitações de escrita.
-- **Aprovado** · 4813 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L18) · [Evidência](evidencias/registro.md#ct23)
+- **Aprovado** · 2475 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L18) · [Evidência](evidencias/registro.md#ct23)
 
 <a id="ct24"></a>
 
@@ -333,7 +346,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Cancelar no banco local após abrir a tela. Tentar aceitar a versão anterior.
 - **Esperado** — Advertir sobre o conflito e preservar o cancelamento.
 - **Obtido** — O aplicativo avisou sobre conflito e recarregou a situação Cancelada. O aceite não sobrescreveu o cancelamento.
-- **Aprovado** · 3865 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L26) · [Evidência](evidencias/registro.md#ct24)
+- **Aprovado** · 2387 ms · [Script](../smart_plant/tests/04-aceite.spec.js#L26) · [Evidência](evidencias/registro.md#ct24)
 
 <a id="ct31"></a>
 
@@ -346,7 +359,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Comparar ações de cada classe de atividade sem acioná-las.
 - **Esperado** — Exibir Aceitar em cada pendente e nenhum comando nas encerradas.
 - **Obtido** — 11 encerradas sem ação. As 7 pendentes exibiram Aceitar, sem clicar.
-- **Aprovado** · 853 ms · [Script](../smart_plant/tests/supabase.real.js#L128) · [Evidência](evidencias/registro.md#ct31)
+- **Aprovado** · 1406 ms · [Script](../smart_plant/tests/supabase.real.js#L128) · [Evidência](evidencias/registro.md#ct31)
 
 ## ST05 · Conclusão de regas
 
@@ -361,7 +374,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Concluir a rega, recarregar e comparar rotina e quatro ocorrências.
 - **Esperado** — Somente a situação da rega escolhida muda. Não oferecer nova conclusão.
 - **Obtido** — Apenas a situação de 16/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.
-- **Aprovado** · 4366 ms · [Script](../smart_plant/tests/05-regas.spec.js#L6) · [Evidência](evidencias/registro.md#ct25)
+- **Aprovado** · 4491 ms · [Script](../smart_plant/tests/05-regas.spec.js#L6) · [Evidência](evidencias/registro.md#ct25)
 
 <a id="ct26"></a>
 
@@ -374,7 +387,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Concluir a rega atrasada, recarregar e comparar registros.
 - **Esperado** — Preservar a rotina e as outras três regas. A escolhida fica concluída.
 - **Obtido** — Apenas a situação de 14/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.
-- **Aprovado** · 8049 ms · [Script](../smart_plant/tests/05-regas.spec.js#L6) · [Evidência](evidencias/registro.md#ct26)
+- **Aprovado** · 5286 ms · [Script](../smart_plant/tests/05-regas.spec.js#L6) · [Evidência](evidencias/registro.md#ct26)
 
 <a id="ct27"></a>
 
@@ -387,7 +400,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Abrir Ocorrências e procurar comandos de atualização.
 - **Esperado** — Exibir as quatro linhas sem comandos de alteração.
 - **Obtido** — As quatro regas estavam visíveis ao voluntário, sem comandos de alteração.
-- **Aprovado** · 3482 ms · [Script](../smart_plant/tests/05-regas.spec.js#L26) · [Evidência](evidencias/registro.md#ct27)
+- **Aprovado** · 2954 ms · [Script](../smart_plant/tests/05-regas.spec.js#L26) · [Evidência](evidencias/registro.md#ct27)
 
 <a id="ct28"></a>
 
@@ -400,7 +413,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Comparar as ações da rega cancelada e da pendente do dia 21.
 - **Esperado** — Permitir conclusão apenas na pendente dentre essas duas.
 - **Obtido** — A ocorrência cancelada ficou sem a ação Concluir. A ocorrência pendente de controle exibiu a ação.
-- **Aprovado** · 2679 ms · [Script](../smart_plant/tests/05-regas.spec.js#L34) · [Evidência](evidencias/registro.md#ct28)
+- **Aprovado** · 2016 ms · [Script](../smart_plant/tests/05-regas.spec.js#L34) · [Evidência](evidencias/registro.md#ct28)
 
 <a id="ct29"></a>
 
@@ -413,7 +426,7 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Clicar em Concluir sem fornecer descrição nem data efetiva.
 - **Esperado** — Manter a ocorrência pendente e pedir os dois campos obrigatórios.
 - **Obtido** — Com um clique e sem informar descrição ou data efetiva, a situação no banco local ficou Concluída.
-- **Reprovado** · 3809 ms · [Script](../smart_plant/tests/05-regas.spec.js#L43) · [Evidência](evidencias/registro.md#ct29)
+- **Reprovado** · 1579 ms · [Script](../smart_plant/tests/05-regas.spec.js#L43) · [Evidência](evidencias/registro.md#ct29)
 
 <a id="ct32"></a>
 
@@ -426,4 +439,4 @@ As pré-condições comuns e os dados padrão estão no [plano](PLANO.md). Os ca
 - **Ação** — Abrir Ocorrências de rega e verificar botões da tabela e de inclusão.
 - **Esperado** — Listar ocorrências sem ações de escrita.
 - **Obtido** — 22 ocorrências exibidas sem controles de escrita para o voluntário.
-- **Aprovado** · 1610 ms · [Script](../smart_plant/tests/supabase.real.js#L140) · [Evidência](evidencias/registro.md#ct32)
+- **Aprovado** · 1138 ms · [Script](../smart_plant/tests/supabase.real.js#L140) · [Evidência](evidencias/registro.md#ct32)

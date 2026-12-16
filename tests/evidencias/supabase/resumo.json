@@ -1,5 +1,5 @@
 {
-  "inicio": "2026-12-16T01:25:54.871Z",
+  "inicio": "2026-12-16T02:03:31.267Z",
   "node": "v24.24.0",
   "plataforma": "linux",
   "playwright": "1.66.0",
@@ -10,7 +10,7 @@
       "script": "supabase.real.js",
       "linha": 5,
       "status": "passed",
-      "ms": 27328,
+      "ms": 32775,
       "obtido": "Perfil Voluntário e seis leituras HTTP bem-sucedidas antes e após recarregar. Espaços sem controles de escrita. Após sair, retornou ao login inclusive ao recarregar.",
       "etapas": [
         {
@@ -33,7 +33,7 @@
       "script": "supabase.real.js",
       "linha": 115,
       "status": "passed",
-      "ms": 1110,
+      "ms": 1042,
       "obtido": "A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia.",
       "etapas": [
         {
@@ -48,7 +48,7 @@
       "script": "supabase.real.js",
       "linha": 128,
       "status": "passed",
-      "ms": 853,
+      "ms": 1406,
       "obtido": "11 encerradas sem ação. As 7 pendentes exibiram Aceitar, sem clicar.",
       "etapas": [
         {
@@ -63,7 +63,7 @@
       "script": "supabase.real.js",
       "linha": 140,
       "status": "passed",
-      "ms": 1610,
+      "ms": 1138,
       "obtido": "22 ocorrências exibidas sem controles de escrita para o voluntário.",
       "etapas": [
         {
@@ -74,6 +74,6 @@
     }
   ],
   "navegador": "158.0.8127.0",
-  "fim": "2026-12-16T01:26:50.521Z",
+  "fim": "2026-12-16T02:04:30.853Z",
   "status": "passed"
 }

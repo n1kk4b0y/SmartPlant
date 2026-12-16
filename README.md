@@ -93,6 +93,23 @@ O SmartPlant será dividido em módulos que contemplam as principais necessidade
 6. **Monitoramento e indicadores:** acompanhamento de tarefas, histórico de atividades e indicadores de execução.
 7. **Engajamento e reconhecimento:** possibilidade de implementação de pontos, selos e conquistas para incentivar a participação.
 
+## Testes de sistema com Playwright
+
+A suíte avalia cinco fluxos do SmartPlant. Os 29 casos locais usam PostgreSQL em memória e serviços de autenticação e REST simulados. Quatro casos adicionais consultam o Supabase real com um perfil de teste. Os seis testes unitários exercitam a validação dos campos obrigatórios.
+
+[Wiki Testes](https://github.com/n1kk4b0y/SmartPlant/wiki/Testes) · [Guia de execução](tests/README.md) · [Relatório](tests/RELATORIO.md) · [Matriz](tests/MATRIZ.md) · [Checklist da atividade](tests/CHECKLIST.md)
+
+Com Node.js 24 e npm, a partir da raiz do repositório, execute os comandos abaixo para demonstrar a busca por uma atividade.
+
+```sh
+cd smart_plant
+npm ci
+npx playwright install chromium
+npm run test:demo
+```
+
+Use `npm test` para os 29 casos locais. Na rodada documentada, CT17 e CT29 revelaram divergências de requisitos. Para ver as evidências após a execução, rode `npm run relatorio`.
+
 ## Documentação e Gerenciamento do Projeto
 
 Os recursos abaixo serão utilizados para documentar, organizar e acompanhar o desenvolvimento do SmartPlant:

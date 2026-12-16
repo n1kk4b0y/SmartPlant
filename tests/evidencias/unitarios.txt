@@ -1,0 +1,17 @@
+> smartplant@1.0.0 test:unit
+> node --test unit/validacao.test.mjs
+
+✔ UT01 · Bloqueia texto obrigatório vazio (0.902478ms)
+✔ UT02 · Bloqueia um nome composto só de espaços (0.116822ms)
+✔ UT03 · Rejeita tabulação ou quebra de linha e indica o campo correto (0.077164ms)
+✔ UT04 · Aceita conteúdo entre espaços (0.136171ms)
+✔ UT05 · Permite deixar um texto opcional vazio (0.132515ms)
+✔ UT06 · Não confunde o valor booleano falso com texto vazio (0.141569ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.525611
