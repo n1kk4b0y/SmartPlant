@@ -1,0 +1,36 @@
+const {test,expect,observado,botao,ir,entrar,linha}=require('./base')
+test.describe('ST04 · Aceite de atividade',()=>{
+  test.beforeEach(async({page})=>{ await entrar(page); await ir(page,'Atividades') })
+  test('CT21 Aceitar uma pendência',async({page,banco})=>{
+    const item=linha(page,'Plantar couve')
+    await expect(item).toContainText('Pendente')
+    await botao(item,'Aceitar').click()
+    await expect(item).toContainText('Aceita')
+    await page.reload()
+    await ir(page,'Atividades')
+    await expect(item).toContainText('Aceita')
+    await expect(botao(item,'Aceitar')).toHaveCount(0)
+    const r=await banco.query('SELECT situacao FROM atividades_pontuais ORDER BY id')
+    expect(r.rows.map(i=>i.situacao)).toEqual(['Aceita','Concluída','Aceita','Cancelada'])
+    observado('Somente Plantar couve mudou de Pendente para Aceita. A nova situação persistiu e a opção Aceitar desapareceu.')
+  })
+  for(const [id,titulo,situacao] of [['CT22','Limpar canteiro','Concluída'],['CT23','Reunir equipe','Cancelada']]){
+    test(id+' Impedir aceite de atividade '+situacao.toLowerCase(),async({page,ambiente})=>{
+      const item=linha(page,titulo)
+      await expect(item).toContainText(situacao)
+      await expect(botao(item,/Aceitar|Concluir/)).toHaveCount(0)
+      expect(ambiente.escritas).toBe(0)
+      observado('A linha '+titulo+' permaneceu em '+situacao+', sem ações para mudar a situação e sem solicitações de escrita.')
+    })
+  }
+  test('CT24 Alteração concorrente não deve ser sobrescrita',async({page,banco})=>{
+    const item=linha(page,'Plantar couve')
+    await expect(item).toContainText('Pendente')
+    await banco.query("UPDATE atividades_pontuais SET situacao='Cancelada' WHERE id=1")
+    await botao(item,'Aceitar').click()
+    await expect(page.getByRole('alert')).toContainText('Registro alterado por outra pessoa ou sem permissão.')
+    await expect(item).toContainText('Cancelada')
+    expect((await banco.query('SELECT situacao FROM atividades_pontuais WHERE id=1')).rows[0].situacao).toBe('Cancelada')
+    observado('O aplicativo avisou sobre conflito e recarregou a situação Cancelada. O aceite não sobrescreveu o cancelamento.')
+  })
+})

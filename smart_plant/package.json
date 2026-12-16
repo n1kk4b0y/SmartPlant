@@ -1,0 +1,30 @@
+{
+  "name": "smartplant",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "test:real": "node tests/real.js",
+    "relatorio": "playwright show-report resultados/playwright",
+    "test:ui": "playwright test --ui",
+    "test:regressao": "playwright test --grep-invert @requisito"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "1.66.0"
+  }
+}

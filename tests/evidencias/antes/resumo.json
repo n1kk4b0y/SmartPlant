@@ -1,0 +1,57 @@
+{
+  "inicio": "2026-12-16T01:23:12.740Z",
+  "node": "v24.24.0",
+  "plataforma": "linux",
+  "playwright": "1.66.0",
+  "casos": [
+    {
+      "id": "CT11",
+      "titulo": "CT11 Área 1000000",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "failed",
+      "ms": 19532,
+      "obtido": "A interface enviou o valor. PostgreSQL recusou a gravação e a tela exibiu “numeric field overflow”. Total de 2 espaços.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT14",
+      "titulo": "CT14 Nome só com espaços",
+      "script": "02-espacos.spec.js",
+      "linha": 49,
+      "status": "failed",
+      "ms": 6150,
+      "obtido": "Após salvar, havia 3 espaços. Mensagem da tela “Salvo no Supabase · public.espacos_verdes · ID 3”.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        }
+      ]
+    }
+  ],
+  "navegador": "158.0.8127.0",
+  "fim": "2026-12-16T01:24:18.097Z",
+  "status": "failed"
+}

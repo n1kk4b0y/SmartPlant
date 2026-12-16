@@ -1,0 +1,79 @@
+{
+  "inicio": "2026-12-16T01:25:54.871Z",
+  "node": "v24.24.0",
+  "plataforma": "linux",
+  "playwright": "1.66.0",
+  "casos": [
+    {
+      "id": "CT01",
+      "titulo": "CT01 Acesso, seis leituras, sessão e saída no Supabase",
+      "script": "supabase.real.js",
+      "linha": 5,
+      "status": "passed",
+      "ms": 27328,
+      "obtido": "Perfil Voluntário e seis leituras HTTP bem-sucedidas antes e após recarregar. Espaços sem controles de escrita. Após sair, retornou ao login inclusive ao recarregar.",
+      "etapas": [
+        {
+          "acao": "Entrar com a conta de teste de voluntário",
+          "falhou": false
+        },
+        {
+          "acao": "Reabrir a página e conferir o acesso de consulta",
+          "falhou": false
+        },
+        {
+          "acao": "Sair e recarregar sem recuperar a sessão",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT30",
+      "titulo": "CT30 Busca vazia com dados do Supabase",
+      "script": "supabase.real.js",
+      "linha": 115,
+      "status": "passed",
+      "ms": 1110,
+      "obtido": "A lista passou de 21 linhas a zero e exibiu a mensagem de busca vazia.",
+      "etapas": [
+        {
+          "acao": "Reiniciar a consulta e abrir Atividades",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT31",
+      "titulo": "CT31 Ações conforme a situação real da atividade",
+      "script": "supabase.real.js",
+      "linha": 128,
+      "status": "passed",
+      "ms": 853,
+      "obtido": "11 encerradas sem ação. As 7 pendentes exibiram Aceitar, sem clicar.",
+      "etapas": [
+        {
+          "acao": "Reiniciar a consulta e abrir Atividades",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT32",
+      "titulo": "CT32 Regas reais disponíveis somente para consulta",
+      "script": "supabase.real.js",
+      "linha": 140,
+      "status": "passed",
+      "ms": 1610,
+      "obtido": "22 ocorrências exibidas sem controles de escrita para o voluntário.",
+      "etapas": [
+        {
+          "acao": "Reiniciar a consulta e abrir Ocorrências de rega",
+          "falhou": false
+        }
+      ]
+    }
+  ],
+  "navegador": "158.0.8127.0",
+  "fim": "2026-12-16T01:26:50.521Z",
+  "status": "passed"
+}

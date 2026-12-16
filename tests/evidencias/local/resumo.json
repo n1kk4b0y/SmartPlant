@@ -1,0 +1,532 @@
+{
+  "inicio": "2026-12-16T01:27:33.316Z",
+  "node": "v24.24.0",
+  "plataforma": "linux",
+  "playwright": "1.66.0",
+  "casos": [
+    {
+      "id": "CT02",
+      "titulo": "CT02 Sessão válida e saída local",
+      "script": "01-acesso.spec.js",
+      "linha": 3,
+      "status": "passed",
+      "ms": 5805,
+      "obtido": "O perfil persistiu até a saída. Após recarregar, o navegador continuou na tela de entrada.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (voluntario)",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT03",
+      "titulo": "CT03 Senha incorreta",
+      "script": "01-acesso.spec.js",
+      "linha": 14,
+      "status": "passed",
+      "ms": 6819,
+      "obtido": "Mensagem genérica de credencial incorreta. Nenhuma navegação interna visível.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (voluntario)",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT04",
+      "titulo": "CT04 E-mail malformado",
+      "script": "01-acesso.spec.js",
+      "linha": 20,
+      "status": "passed",
+      "ms": 6946,
+      "obtido": "O navegador sinalizou formato inválido e não enviou a solicitação de login.",
+      "etapas": []
+    },
+    {
+      "id": "CT05",
+      "titulo": "CT05 Conta sem perfil autorizado",
+      "script": "01-acesso.spec.js",
+      "linha": 29,
+      "status": "passed",
+      "ms": 4484,
+      "obtido": "A sessão sem perfil exibiu o aviso de acesso e a opção de saída, sem abrir o painel.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (semperfil)",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT06",
+      "titulo": "CT06 Área 0",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 7633,
+      "obtido": "Validação do navegador (rangeUnderflow). 0 envios e 2 espaços.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT07",
+      "titulo": "CT07 Área 0.01",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 8349,
+      "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 0.01.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT08",
+      "titulo": "CT08 Área 0.02",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 8265,
+      "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 0.02.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT09",
+      "titulo": "CT09 Área 999999.98",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 7243,
+      "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 999999.98.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT10",
+      "titulo": "CT10 Área 999999.99",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 9538,
+      "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = 999999.99.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT11",
+      "titulo": "CT11 Área 1000000",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 6748,
+      "obtido": "Validação do navegador (rangeOverflow). 0 envios e 2 espaços.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT12",
+      "titulo": "CT12 Área 0.015",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 9426,
+      "obtido": "Validação do navegador (stepMismatch). 0 envios e 2 espaços.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT13",
+      "titulo": "CT13 Área opcional em branco",
+      "script": "02-espacos.spec.js",
+      "linha": 23,
+      "status": "passed",
+      "ms": 14199,
+      "obtido": "Um novo espaço persistiu após recarregar. Área no banco local = NULL.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT14",
+      "titulo": "CT14 Nome só com espaços",
+      "script": "02-espacos.spec.js",
+      "linha": 49,
+      "status": "passed",
+      "ms": 8720,
+      "obtido": "Após salvar, havia 2 espaços. Mensagem da tela “Preencha o campo Nome com um valor válido.”.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir cadastro, preencher dados do espaço e salvar",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT15",
+      "titulo": "CT15 Editar sem perder o histórico",
+      "script": "02-espacos.spec.js",
+      "linha": 58,
+      "status": "passed",
+      "ms": 8060,
+      "obtido": "A nova localização permaneceu após recarregar. As duas atividades vinculadas permaneceram idênticas.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (admin)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT16",
+      "titulo": "CT16 Voluntário em modo de consulta",
+      "script": "02-espacos.spec.js",
+      "linha": 74,
+      "status": "passed",
+      "ms": 3260,
+      "obtido": "O voluntário recebeu aviso de consulta, sem botões de cadastro, edição ou exclusão.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (voluntario)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT17",
+      "titulo": "CT17 Coordenador deve poder abrir o cadastro @requisito",
+      "script": "02-espacos.spec.js",
+      "linha": 82,
+      "status": "failed",
+      "ms": 10803,
+      "obtido": "Perfil Coordenador com 0 botão de novo registro na tela de espaços.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (coordenador)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Espaços verdes",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT18",
+      "titulo": "CT18 Filtrar por espaço e prioridade",
+      "script": "03-consulta.spec.js",
+      "linha": 8,
+      "status": "passed",
+      "ms": 4058,
+      "obtido": "A seleção reduziu quatro atividades a duas. A busca ALTA deixou apenas Plantar couve, com data, prioridade e situação.",
+      "etapas": []
+    },
+    {
+      "id": "CT19",
+      "titulo": "CT19 Busca sem correspondência e limpeza",
+      "script": "03-consulta.spec.js",
+      "linha": 17,
+      "status": "passed",
+      "ms": 3633,
+      "obtido": "A mensagem de lista vazia apareceu com zero linhas. Limpar a busca restaurou as quatro atividades.",
+      "etapas": []
+    },
+    {
+      "id": "CT20",
+      "titulo": "CT20 Consultar por data e situação",
+      "script": "03-consulta.spec.js",
+      "linha": 27,
+      "status": "passed",
+      "ms": 4404,
+      "obtido": "A data retornou apenas Podar lavanda. Ao trocar o termo por Cancelada, restou Reunir equipe.",
+      "etapas": []
+    },
+    {
+      "id": "CT21",
+      "titulo": "CT21 Aceitar uma pendência",
+      "script": "04-aceite.spec.js",
+      "linha": 4,
+      "status": "passed",
+      "ms": 11200,
+      "obtido": "Somente Plantar couve mudou de Pendente para Aceita. A nova situação persistiu e a opção Aceitar desapareceu.",
+      "etapas": [
+        {
+          "acao": "Abrir Atividades",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT22",
+      "titulo": "CT22 Impedir aceite de atividade concluída",
+      "script": "04-aceite.spec.js",
+      "linha": 18,
+      "status": "passed",
+      "ms": 5151,
+      "obtido": "A linha Limpar canteiro permaneceu em Concluída, sem ações para mudar a situação e sem solicitações de escrita.",
+      "etapas": []
+    },
+    {
+      "id": "CT23",
+      "titulo": "CT23 Impedir aceite de atividade cancelada",
+      "script": "04-aceite.spec.js",
+      "linha": 18,
+      "status": "passed",
+      "ms": 4813,
+      "obtido": "A linha Reunir equipe permaneceu em Cancelada, sem ações para mudar a situação e sem solicitações de escrita.",
+      "etapas": []
+    },
+    {
+      "id": "CT24",
+      "titulo": "CT24 Alteração concorrente não deve ser sobrescrita",
+      "script": "04-aceite.spec.js",
+      "linha": 26,
+      "status": "passed",
+      "ms": 3865,
+      "obtido": "O aplicativo avisou sobre conflito e recarregou a situação Cancelada. O aceite não sobrescreveu o cancelamento.",
+      "etapas": []
+    },
+    {
+      "id": "CT25",
+      "titulo": "CT25 Concluir uma rega pendente sem afetar as outras",
+      "script": "05-regas.spec.js",
+      "linha": 6,
+      "status": "passed",
+      "ms": 4366,
+      "obtido": "Apenas a situação de 16/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (bolsista)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT26",
+      "titulo": "CT26 Concluir uma rega atrasada sem afetar as outras",
+      "script": "05-regas.spec.js",
+      "linha": 6,
+      "status": "passed",
+      "ms": 8049,
+      "obtido": "Apenas a situação de 14/12/2026 mudou para Concluída. A rotina e as outras três ocorrências foram preservadas após recarregar.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (bolsista)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT27",
+      "titulo": "CT27 Voluntário não pode concluir regas",
+      "script": "05-regas.spec.js",
+      "linha": 26,
+      "status": "passed",
+      "ms": 3482,
+      "obtido": "As quatro regas estavam visíveis ao voluntário, sem comandos de alteração.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (voluntario)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT28",
+      "titulo": "CT28 Não concluir uma ocorrência cancelada",
+      "script": "05-regas.spec.js",
+      "linha": 34,
+      "status": "passed",
+      "ms": 2679,
+      "obtido": "A ocorrência cancelada ficou sem a ação Concluir. A ocorrência pendente de controle exibiu a ação.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (bolsista)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        }
+      ]
+    },
+    {
+      "id": "CT29",
+      "titulo": "CT29 Exigir descrição e data efetiva antes da conclusão @requisito",
+      "script": "05-regas.spec.js",
+      "linha": 43,
+      "status": "failed",
+      "ms": 3809,
+      "obtido": "Com um clique e sem informar descrição ou data efetiva, a situação no banco local ficou Concluída.",
+      "etapas": [
+        {
+          "acao": "Enviar formulário de acesso (bolsista)",
+          "falhou": false
+        },
+        {
+          "acao": "Abrir Ocorrências de rega",
+          "falhou": false
+        }
+      ]
+    }
+  ],
+  "navegador": "158.0.8127.0",
+  "fim": "2026-12-16T01:31:14.281Z",
+  "status": "failed"
+}

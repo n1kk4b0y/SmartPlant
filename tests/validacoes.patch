@@ -1,0 +1,32 @@
+--- a/smart_plant/src.jsx
++++ b/smart_plant/src.jsx
+@@ -313,7 +313,11 @@
+     const { t, row, values } = modal;
+     const payload = {};
+     for (const f of schema[t].fields) {
+-      let v = values[f.key];
++      const v = values[f.key];
++      if (f.required && typeof v === "string" && !v.trim()) {
++        setError("Preencha o campo " + f.label + " com um valor válido.");
++        return;
++      }
+       payload[f.key] =
+         v === "" ? null : ["number", "ref"].includes(f.type) ? Number(v) : v;
+     }
+@@ -893,7 +897,7 @@
+                 ×
+               </button>
+             </div>
+-            {error && <div className="error">{error}</div>}
++            {error && <div className="error" role="alert">{error}</div>}
+             <div className="dbtarget">
+               Base principal · Supabase ·{" "}
+               <code>public.{modal.t}</code>
+@@ -955,6 +959,7 @@
+                         required={f.required}
+                         type={f.type}
+                         min={f.type === "number" ? 0.01 : undefined}
++                        max={f.key === "area_m2" ? 999999.99 : undefined}
+                         step={
+                           f.type === "number"
+                             ? "0.01"
