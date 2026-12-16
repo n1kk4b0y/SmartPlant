@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { client } from "./supabase.mjs";
 import Auth from "./Auth.jsx";
+import { erroCampoObrigatorio } from "./validacao.mjs";
 import "./style.css";
 const F = (key, label, type = "text", options, required = true) => ({
   key,
@@ -313,7 +314,12 @@ function App({ session }) {
     const { t, row, values } = modal;
     const payload = {};
     for (const f of schema[t].fields) {
-      let v = values[f.key];
+      const v = values[f.key];
+      const aviso = erroCampoObrigatorio(f, v);
+      if (aviso) {
+        setError(aviso);
+        return;
+      }
       payload[f.key] =
         v === "" ? null : ["number", "ref"].includes(f.type) ? Number(v) : v;
     }
@@ -893,7 +899,7 @@ function App({ session }) {
                 ×
               </button>
             </div>
-            {error && <div className="error">{error}</div>}
+            {error && <div className="error" role="alert">{error}</div>}
             <div className="dbtarget">
               Base principal · Supabase ·{" "}
               <code>public.{modal.t}</code>
@@ -955,6 +961,7 @@ function App({ session }) {
                         required={f.required}
                         type={f.type}
                         min={f.type === "number" ? 0.01 : undefined}
+                        max={f.key === "area_m2" ? 999999.99 : undefined}
                         step={
                           f.type === "number"
                             ? "0.01"

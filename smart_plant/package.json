@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "playwright test",
+    "test:unit": "node --test unit/validacao.test.mjs",
+    "test:demo": "playwright test -g CT33 --headed",
     "test:real": "node tests/real.js",
     "relatorio": "playwright show-report resultados/playwright",
     "test:ui": "playwright test --ui",
